@@ -259,7 +259,7 @@ footer{font-size:13px;color:var(--soft);margin-top:20px}
   </div>
  </div>
  <div class="bento" id="res" hidden>
-  <div class="t kpi"><span><i style="background:var(--blue)"></i>Específica</span><b id="kEsp">0</b><small>sin tope propio</small></div>
+  <div class="t kpi"><span><i style="background:var(--blue)"></i>Específica</span><b id="kEsp">0</b><small id="kEspS">tope 20</small></div>
   <div class="t kpi"><span><i style="background:#ff7aa8"></i>Transversal</span><b id="kTr">0</b><small id="kTrS">tope 10</small></div>
   <div class="t kpi"><span><i style="background:var(--ok)"></i>Puntúan</span><b id="kN">0</b><small id="kNS"></small></div>
   <div class="t kpi tot"><span id="kTotL">Total válido</span><b id="kTot">0</b><small id="kTotS"></small></div>
@@ -694,7 +694,7 @@ function render(){
 
  // resumen
  $('resSub').textContent=`${perTxt} · ${ev.length} entradas leídas${catT?` · ${catT}`:''}`;
- $('kEsp').textContent=f2(esp);$('kTr').textContent=f2(trU);$('kTrS').textContent=tr>TCAP?`tienes ${f2(tr)}, tope 10`:'tope 10';
+ $('kEsp').textContent=f2(esp);$('kEspS').textContent=esp>FMAX?'cuentan 20 (tope)':'tope 20';$('kTr').textContent=f2(trU);$('kTrS').textContent=tr>TCAP?`tienes ${f2(tr)}, tope 10`:'tope 10';
  $('kN').textContent=n.ok;$('kNS').textContent=`de ${ev.length} entradas`;
  $('kTotL').textContent=over?'Total obtenido':'Total válido'; $('kTot').textContent=f2(over?sumA:fc);$('kTotS').textContent=falta>0?`mínimo 7 · faltan ${f2(falta)}`:over?`cuentan 20 (máximo) · mínimo 7 cumplido`:'mínimo 7 cumplido';
  const pc=v=>Math.max(0,Math.min(100,v/FMAX*100));
@@ -707,7 +707,7 @@ function render(){
  const pl=(x,a,b)=>x===1?a:b;
  $('expl').innerHTML=`<h2>Cómo se ha calculado</h2>`+
   `<p>De ${ev.length} entradas, <strong>${n.ok} ${pl(n.ok,'puntúa','puntúan')}</strong>, ${n.bad} no ${pl(n.bad,'puntúa','puntúan')}${n.rev?`, ${n.rev} ${pl(n.rev,'está','están')} para revisar`:''}${p.range?` y ${n.out} ${pl(n.out,'queda','quedan')} fuera del periodo`:''}.</p>`+
-  (fitxa?'':`<p>Horas × 0,08 (presencial) o × 0,06 (online con aprovechamiento). Específica sin tope, más transversal hasta 10, con un máximo de 20.</p>`)+
+  (fitxa?'':`<p>Horas × 0,08 (presencial) o × 0,06 (online con aprovechamiento). Específica hasta 20 y transversal hasta 10, con un máximo de 20 entre las dos.</p>`)+
   `<p>${f2(esp)} + ${f2(trU)} = <strong>${f2(sumA)} créditos</strong>${over?`, pero en el factor Formación <strong>cuentan 20</strong>, que es el máximo`:''}. ${falta>0?`Te faltan ${f2(falta)} para el mínimo de 7.`:'Llegas al mínimo de 7.'}</p>`+
   (fitxa?`<p>Este PDF es el <strong>informe oficial de mèrits</strong> («Llistat de detall de mèrits»): las puntuaciones son las que ha calculado el ICS, no una estimación.${fitxa.tot.calc!=null&&Math.abs(fitxa.tot.calc-sumA)>.005?` Ojo: el informe dice ${f2(fitxa.tot.calc)} y la suma de lo leído da ${f2(sumA)}.`:''}</p>`:'')+
   (catT?`<p>Categoría: <strong>${esc(catT)}</strong>${grp?` (grupo «${GRP[grp]}» para el catalán)`:''}.</p>`:'')+
