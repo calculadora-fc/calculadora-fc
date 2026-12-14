@@ -694,9 +694,9 @@ function render(){
 
  // resumen
  $('resSub').textContent=`${perTxt} · ${ev.length} entradas leídas${catT?` · ${catT}`:''}`;
- $('kEsp').textContent=f2(esp);$('kEspS').textContent=esp>FMAX?'cuentan 20 (tope)':'tope 20';$('kTr').textContent=f2(trU);$('kTrS').textContent=tr>TCAP?`tienes ${f2(tr)}, tope 10`:'tope 10';
+ $('kEsp').textContent=f2(esp);$('kEspS').textContent=esp>FMAX?'topado a 20: cuentan 20':'tope 20';$('kTr').textContent=f2(tr);$('kTrS').textContent=tr>TCAP?'topado a 10: cuentan 10':'tope 10';
  $('kN').textContent=n.ok;$('kNS').textContent=`de ${ev.length} entradas`;
- $('kTotL').textContent=over?'Total obtenido':'Total válido'; $('kTot').textContent=f2(over?sumA:fc);$('kTotS').textContent=falta>0?`mínimo 7 · faltan ${f2(falta)}`:over?`cuentan 20 (máximo) · mínimo 7 cumplido`:'mínimo 7 cumplido';
+ $('kTotL').textContent=over?'Total obtenido':'Total válido'; $('kTot').textContent=f2(over?sumA:fc);$('kTotS').textContent=falta>0?`mínimo 7 · faltan ${f2(falta)}`:over?`topado a 20: cuentan 20 · mínimo 7 cumplido`:'mínimo 7 cumplido';
  const pc=v=>Math.max(0,Math.min(100,v/FMAX*100));
  $('mini').innerHTML=[['Puntúan',n.ok,'var(--ok)'],['No puntúan',n.bad,'var(--bad)'],['Revisar',n.rev,'var(--warn)'],['Fuera de periodo',p.range?n.out:'–','var(--mute)']].map(([l,v,c])=>`<div style="--c:${c}"><b>${v}</b><span>${l}</span></div>`).join('');
  const espW=pc(Math.min(esp,FMAX)),trW=Math.min(pc(trU),100-espW);
