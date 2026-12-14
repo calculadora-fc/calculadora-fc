@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de Formación Continuada</title>
+<meta name="claude:search" content="Calculadora no oficial de créditos de Formación Continuada para la carrera profesional del personal estatutario. Se sube el PDF del currículum completo descargado del portal de recursos humanos, se elige todo el currículum o un periodo y se pulsa Calcular: un medidor circular muestra los créditos frente al mínimo de 7 y cada curso aparece en una tarjeta con su cálculo o el motivo si no puntúa. Diseño en mosaico tipo bento sobre fondo uniforme, azul marino con acentos magenta. Todo se procesa en el navegador.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#edf1f8,#070e24);--tile:light-dark(#fff,#0f1a3c);--tile2:light-dark(#f4f6fb,#15234c);
+--ink:light-dark(#0b1f4b,#e9eef9);--soft:light-dark(#56668b,#a3b0d0);--line:light-dark(#e1e6f1,#1f2f5c);
+--navy:#0b1f4b;--navy2:#1a3478;--acc:#e0115f;--blue:#2f6bff;
+--ok:light-dark(#0b7a4b,#47d699);--okbg:light-dark(#e3f6ec,#0f3326);
+--bad:light-dark(#c0134a,#ff7da6);--badbg:light-dark(#fde7ee,#3a1226);
+--warn:light-dark(#9a5d00,#ffc65a);--warnbg:light-dark(#fff3dc,#3a2a0c);
+--mute:light-dark(#66728f,#97a3c2);--mutebg:light-dark(#edf0f6,#1a2648)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.08;margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding:24px 20px 40px}
+button{font:600 16px "Red Hat Text",sans-serif;cursor:pointer}
+input:focus-visible,button:focus-visible,summary:focus-visible,.drop:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+
+/* mosaico */
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.bento+.bento{margin-top:16px}
+.t{background:var(--tile);border:1px solid var(--line);border-radius:24px;padding:24px}
+.t>h2{font-size:20px;margin-bottom:4px}
+.lbl{font-size:13px;font-weight:700;color:var(--soft);display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.num{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 13px "Red Hat Display",sans-serif;background:var(--mutebg);color:var(--soft);transition:background .2s,color .2s}
+.done .num{background:var(--acc);color:#fff}
+
+.hero{grid-column:span 8;display:flex;flex-direction:column;justify-content:space-between;gap:22px}
+.brand{display:flex;align-items:center;gap:10px;font:700 15px "Red Hat Display",sans-serif}
+.mark{width:34px;height:34px;border-radius:10px;background:var(--acc);color:#fff;display:grid;place-items:center;font:800 14px "Red Hat Display",sans-serif}
+.hero h1{font-size:clamp(32px,4.6vw,54px);font-weight:800;letter-spacing:-.015em}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero p{margin:12px 0 0;color:var(--soft);font-size:17px;max-width:56ch}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills span{font-size:13px;font-weight:600;border-radius:99px;padding:5px 12px;background:var(--tile2);color:var(--soft)}
+
+.score{border-radius:18px;padding:28px 24px;background:linear-gradient(165deg,var(--navy2),var(--navy) 70%);color:#fff;border:0;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.per{font-size:13px;color:#c9d4f2;background:rgb(255 255 255/.1);border-radius:99px;padding:4px 12px}
+.ring{width:min(250px,66vw);margin:16px auto 6px;position:relative}
+.ring svg{display:block;width:100%;height:auto}
+.ring .c{position:absolute;inset:0;display:grid;place-content:center}
+.ring .v{font:800 clamp(46px,6vw,62px)/1 "Red Hat Display",sans-serif}
+.ring .u{font-size:14px;color:#c9d4f2;margin-top:4px}
+.ring circle{transition:stroke-dasharray .7s cubic-bezier(.2,.8,.2,1)}
+.msg{font:700 20px "Red Hat Display",sans-serif;margin-top:6px}
+.msg.ok{color:#5ff0ad}
+.need{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px;width:100%;text-align:left}
+.need:empty{display:none}
+.need div{background:rgb(255 255 255/.08);border-radius:14px;padding:12px 14px;font-size:13px;color:#c9d4f2}
+.need strong{display:block;font:800 26px/1.1 "Red Hat Display",sans-serif;color:#fff}
+.need .wide{grid-column:1/-1}
+.idle .ring .v{color:#5b73b3}
+.legend{font-size:12px;color:#9fb0dd;margin-top:14px}
+
+.up{grid-column:span 4}.pe{grid-column:span 4}.ca{grid-column:span 4}.how{grid-column:span 4}
+.first{display:flex;flex-direction:column;gap:28px}
+.intro{padding:4px 4px 0}
+.intro h1{font-size:clamp(30px,4vw,48px);font-weight:800;letter-spacing:-.015em;margin-top:22px;max-width:26ch}
+.intro h1 em{font-style:normal;color:var(--acc)}
+.intro p{margin:14px 0 0;font-size:17px;color:var(--soft);max-width:78ch}
+.intro p strong{color:var(--ink)}
+.feats{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;font-weight:600}
+.feats i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acc);margin-right:8px;vertical-align:1px}
+.grow{flex:1;grid-template-rows:minmax(0,1fr)}
+.tool{grid-column:span 12;min-height:calc(100svh - 32px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px;padding:12px}
+.steps{display:flex;flex-direction:column}
+.step{flex:1;padding:20px 18px;border-top:1px solid var(--line);display:flex;flex-direction:column;justify-content:center}
+.step:first-child{border-top:0}
+.tip{font-size:14px;color:var(--soft);margin:12px 0 0}
+.go3 .tip{margin:0 0 14px}
+.go3 .go{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+.go3 .reset{padding:0 20px;min-height:60px}
+.btnlike{display:inline-block;font-weight:700;color:var(--ink);border:1px solid var(--line);background:var(--tile2);border-radius:8px;padding:0 7px;white-space:nowrap}
+.drop{display:flex;align-items:center;gap:14px;border:2px dashed light-dark(#b8c5e3,#33477f);border-radius:16px;padding:16px;background:var(--tile2);cursor:pointer;transition:border-color .2s,background .2s;min-height:88px}
+.drop:hover,.drop.on{border-color:var(--acc)}
+.drop svg{flex:none;width:38px;height:38px;color:var(--acc)}
+.drop b{display:block;font-size:16px;word-break:break-word}
+.drop span{color:var(--soft);font-size:14px}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.drop.has{border-style:solid;border-color:var(--ok);background:var(--okbg)}
+.drop.has svg{color:var(--ok)}
+#prog{font-size:14px;margin-top:10px;color:var(--soft)}#prog:empty{display:none}
+.err{color:var(--bad);font-weight:600}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--mutebg);border-radius:14px;padding:4px;gap:4px}
+.seg label{display:grid;place-items:center;min-height:44px;border-radius:10px;font-weight:600;font-size:15px;cursor:pointer;color:var(--soft);text-align:center;padding:0 8px;line-height:1.2}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg label:has(input:checked){background:var(--tile);color:var(--ink);box-shadow:0 1px 3px rgb(11 31 75/.15)}
+.seg label:has(input:focus-visible){outline:3px solid var(--acc)}
+.dates{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;transition:opacity .2s}
+.dates.off{opacity:.45}
+.dates label{font-size:13px;color:var(--soft);display:block;margin-bottom:4px;font-weight:600}
+.dates select{appearance:auto;width:100%;font:16px "Red Hat Text",sans-serif;padding:8px 10px;min-height:46px;border:1px solid var(--line);border-radius:12px;background:var(--tile2);color:var(--ink)}
+.ca{display:flex;flex-direction:column}
+.ca .go{display:grid;gap:10px;margin-top:auto}
+.calc{min-height:60px;border:0;border-radius:16px;background:var(--acc);color:#fff;font:800 19px "Red Hat Display",sans-serif;letter-spacing:.05em;box-shadow:0 8px 20px rgb(224 17 95/.28);transition:transform .1s,box-shadow .2s}
+.calc:hover:not(:disabled){transform:translateY(-1px)}
+.calc:disabled{background:var(--mutebg);color:var(--mute);box-shadow:none;cursor:not-allowed}
+.reset{min-height:48px;border-radius:14px;border:1px solid var(--line);background:transparent;color:var(--ink)}
+.ca p{font-size:14px;color:var(--soft);margin:0 0 14px}
+.how ol{margin:0;padding-left:20px;font-size:15px}.how li{margin-bottom:6px}
+.how .btnlike{display:inline-block;font-weight:700;border:1px solid var(--line);background:var(--tile2);border-radius:8px;padding:1px 8px;white-space:nowrap}
+
+/* resultados */
+.kpi{grid-column:span 3;padding:20px}
+.kpi span{font-size:13px;color:var(--soft);font-weight:700;display:flex;align-items:center;gap:8px}
+.kpi span i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.kpi b{display:block;font:800 clamp(30px,4vw,42px)/1.05 "Red Hat Display",sans-serif;margin-top:8px}
+.kpi small{color:var(--soft);font-size:13px}
+.kpi.tot{background:var(--acc);border-color:var(--acc);color:#fff}.kpi.tot span,.kpi.tot small{color:#ffe1ec}
+.bar{grid-column:span 7}.ex{grid-column:span 5}
+.bar h2,.ex h2{font-size:20px}
+.sub{color:var(--soft);margin:4px 0 0;font-size:14px}
+.scale{margin:30px 0 4px;position:relative}
+.track{height:22px;border-radius:11px;background:var(--mutebg);display:flex;overflow:hidden}
+.track i{height:100%;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.pin{position:absolute;top:-4px;height:30px;width:3px;border-radius:2px;background:var(--ink)}
+.pin em{position:absolute;bottom:100%;margin-bottom:3px;left:50%;transform:translateX(-50%);font:700 12px "Red Hat Text",sans-serif;font-style:normal;white-space:nowrap}
+.ticks{display:flex;justify-content:space-between;font-size:12px;color:var(--soft);margin-top:6px}
+.leg{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;font-size:13px;color:var(--soft)}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.ex p{margin:10px 0 0;font-size:15px}
+.mini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}
+.mini div{background:var(--tile2);border-radius:14px;padding:12px}
+.mini b{display:block;font:800 26px/1.1 "Red Hat Display",sans-serif;color:var(--c)}
+.mini span{font-size:12px;color:var(--soft);font-weight:600}
+@media(max-width:640px){.mini{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ex p:first-of-type{margin-top:8px}
+
+.courses{grid-column:span 12}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:14px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px;scrollbar-width:thin}
+.chips button{flex:none;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--tile);color:var(--ink);font-size:14px;display:flex;align-items:center;gap:8px}
+.chips button b{font-weight:700;background:var(--mutebg);border-radius:99px;padding:1px 8px;font-size:13px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--tile);border-color:var(--ink)}
+.chips button[aria-pressed=true] b{background:rgb(255 255 255/.2);color:inherit}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;gap:8px 14px;padding:16px 18px;border-radius:18px;background:var(--tile2);position:relative;border:1px solid transparent}
+.item .dot{width:10px;height:10px;border-radius:50%;background:var(--c,var(--mute));display:inline-block;margin-right:8px;vertical-align:1px}
+.item.ok{--c:var(--ok)}.item.bad{--c:var(--bad)}.item.rev{--c:var(--warn)}.item.out{--c:var(--mute)}
+.item.rev{border-color:var(--warn)}
+.item h3{font:700 16px/1.3 "Red Hat Text",sans-serif}
+.item .cr{font:800 24px/1 "Red Hat Display",sans-serif;text-align:right}
+.item .cr small{display:block;font:500 12px "Red Hat Text",sans-serif;color:var(--soft);margin-top:3px}
+.item.bad .cr,.item.rev .cr,.item.out .cr{color:var(--mute)}
+.meta{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pill{font-size:12px;font-weight:600;border-radius:99px;padding:3px 10px;background:var(--tile);color:var(--soft);white-space:nowrap}
+.pill.ok{background:var(--okbg);color:var(--ok)}.pill.bad{background:var(--badbg);color:var(--bad)}.pill.rev{background:var(--warnbg);color:var(--warn)}
+.org{grid-column:1/-1;font-size:13px;color:var(--soft)}
+.formula{grid-column:1/-1;font-size:14px;font-variant-numeric:tabular-nums;background:var(--tile);border-radius:10px;padding:6px 10px;justify-self:start}
+.why{grid-column:1/-1;font-size:14px;margin:0}
+.item.bad .why{color:var(--bad)}.item.rev .why{color:var(--warn)}
+.sw{grid-column:1/-1;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--soft);cursor:pointer;justify-self:start;min-height:32px}
+.sw input{appearance:none;width:38px;height:22px;border-radius:11px;background:var(--line);position:relative;margin:0;cursor:pointer;transition:background .2s;flex:none}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 2px rgb(0 0 0/.2)}
+.sw input:checked{background:var(--acc)}.sw input:checked::after{transform:translateX(16px)}
+.empty{color:var(--soft);padding:16px 0}
+.lhead{grid-column:1/-1;font-size:16px;margin:10px 0 0;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.lhead:first-child{margin-top:0}
+.note{font-size:14px;color:var(--soft);margin:16px 0 0}
+
+/* información */
+.rules{grid-column:span 8}.levels{grid-column:span 4}.priv{grid-column:span 4}.guide{grid-column:span 8}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:14px}
+.two h3{font-size:15px;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.two h3 i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.two ul{margin:0;padding-left:18px}.two li{margin-bottom:6px;font-size:14px}
+details.more summary{cursor:pointer;font-weight:700;color:var(--acc);margin-top:12px;min-height:32px;font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line)}
+th{font-size:12px;color:var(--soft);font-weight:600}
+td:first-child{font-weight:700}
+.priv p,.guide p{margin:8px 0 0;font-size:14px;color:var(--soft)}
+footer{font-size:13px;color:var(--soft);margin-top:20px}
+
+@media(max-width:1000px){
+  .tool{grid-template-columns:minmax(0,1fr)}
+ .kpi{grid-column:span 6}.bar,.ex{grid-column:span 12}
+ .rules,.levels,.priv,.guide{grid-column:span 12}
+ .list{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:640px){
+ .wrap{padding:14px 12px 32px}.bento{gap:12px}.t{padding:18px;border-radius:20px}
+ .tool{padding:8px}.step{padding:18px 12px}.intro h1{font-size:32px}.intro p{font-size:16px}.go3 .go{grid-template-columns:minmax(0,1fr)}
+ .kpi{padding:16px}
+ .two{grid-template-columns:minmax(0,1fr)}
+ .item{padding:14px}.item .cr{font-size:20px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="first">
+  <header class="intro">
+   <div class="brand"><div class="mark" aria-hidden="true">FC</div>Calculadora de Formación Continuada</div>
+   <h1>¿Llegas al mínimo de <em>Formación Continuada</em> para tu carrera profesional?</h1>
+   <p>Esta web calcula los créditos de <strong>Formación Continuada</strong> que te cuentan para la <strong>carrera profesional del ICS</strong>. Subes el PDF de tu currículum de SGRH y la calculadora revisa cada curso con los criterios de la guía oficial: horas presenciales × 0,08, online con aprovechamiento × 0,06, organismos y acreditaciones válidos, duraciones mínimas, topes y títulos de idiomas según tu categoría. Te dice si llegas a los <strong>7 créditos mínimos</strong>, cuántas horas te faltan y por qué cada curso puntúa o no.</p>
+   <ul class="feats">
+    <li><i></i>El PDF no sale de tu navegador</li>
+    <li><i></i>Basada en la guía de carrera profesional (04/2026)</li>
+    <li><i></i>No oficial: resultado orientativo</li>
+   </ul>
+  </header>
+  <div class="bento grow">
+   <section class="t tool">
+  <div class="steps">
+   <div class="step" id="st1">
+    <div class="lbl"><span class="num">1</span>Sube el PDF</div>
+   <label class="drop" id="drop" for="file">
+    <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 4h13l8 8v22a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M24 4v8h8"/><path id="dropIco" d="M20 29V18m-5 5 5-5 5 5"/></svg>
+    <div><b id="dropT">Elige o arrastra tu PDF</b><span id="dropS">Currículum complet de SGRH</span></div>
+    <input id="file" type="file" accept="application/pdf,.pdf">
+   </label>
+   <div id="prog" aria-live="polite"></div>
+    <p class="tip">En SGRH abre tu <strong>Currículum</strong> y, abajo del todo, pulsa <span class="btnlike">imprimir currículum complet</span>.</p>
+   </div>
+   <div class="step" id="st2">
+    <div class="lbl"><span class="num">2</span>Elige el periodo</div>
+   <div class="seg" role="radiogroup" aria-label="Periodo">
+    <label><input type="radio" name="per" value="all" checked> Todo el currículum</label>
+    <label><input type="radio" name="per" value="range"> Entre años</label>
+   </div>
+   <div class="dates off" id="dates">
+    <div><label for="desde">Desde el año</label><select id="desde" disabled></select></div>
+    <div><label for="fins">Hasta el año</label><select id="fins" disabled></select></div>
+   </div>
+   <p class="tip">Para pedir un nivel nuevo solo cuenta la formación <strong>posterior a tu último nivel reconocido</strong>. Elige ese año en «Desde» para que el resultado coincida con el del ICS.</p>
+   </div>
+   <div class="step go3" id="st3">
+    <div class="lbl"><span class="num">3</span>Calcula</div>
+    <p class="tip">Se valora todo el apartado Formació continuada: cursos, jornadas, sesiones clínicas, posgrados, másteres y títulos oficiales de idiomas.</p>
+    <div class="go"><button type="button" class="calc" id="calc" disabled>CALCULAR</button><button type="button" class="reset" id="reset">Borrar todo</button></div>
+   </div>
+  </div>
+  <aside class="score idle" id="score" aria-live="polite">
+   <span class="per" id="sPer">Todavía no hay cálculo</span>
+   <div class="ring">
+    <svg viewBox="0 0 200 200" aria-hidden="true">
+     <circle cx="100" cy="100" r="84" fill="none" stroke="rgb(255 255 255 / .1)" stroke-width="16"/>
+     <circle id="arc" cx="100" cy="100" r="84" fill="none" stroke="#e0115f" stroke-width="16" stroke-linecap="round" stroke-dasharray="0 528" transform="rotate(-90 100 100)"/>
+     <g id="tick"><line x1="100" y1="6" x2="100" y2="30" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+    </svg>
+    <div class="c"><div class="v" id="sBig">–</div><div class="u">de 7 créditos mínimos</div></div>
+   </div>
+   <div class="msg" id="sMsg">Sube tu PDF y pulsa Calcular</div>
+   <div class="need" id="need"></div>
+   <div class="legend">La marca blanca es el mínimo (7). El círculo completo es el máximo del factor Formación (20).</div>
+  </aside>
+   </section>
+  </div>
+ </div>
+ <div class="bento" id="res" hidden>
+  <div class="t kpi"><span><i style="background:var(--blue)"></i>Específica</span><b id="kEsp">0</b><small>sin tope propio</small></div>
+  <div class="t kpi"><span><i style="background:#ff7aa8"></i>Transversal</span><b id="kTr">0</b><small id="kTrS">tope 10</small></div>
+  <div class="t kpi"><span><i style="background:var(--ok)"></i>Puntúan</span><b id="kN">0</b><small id="kNS"></small></div>
+  <div class="t kpi tot"><span id="kTotL">Total válido</span><b id="kTot">0</b><small id="kTotS"></small></div>
+  <section class="t bar">
+   <h2>Tu progreso hacia 20</h2>
+   <p class="sub" id="resSub"></p>
+   <div class="scale" id="scale"></div>
+   <div class="mini" id="mini"></div>
+   <div class="leg"><span><i style="background:var(--blue)"></i>Específica</span><span><i style="background:#ff7aa8"></i>Transversal</span><span><i style="background:var(--mutebg)"></i>Hasta el máximo</span></div>
+  </section>
+  <section class="t ex" id="expl"></section>
+  <section class="t courses" id="det">
+   <div class="head"><div><h2 id="lt">Curso a curso</h2><p class="sub">Cada tarjeta muestra el cálculo o el motivo por el que no puntúa.</p></div><div class="chips" id="chips"></div></div>
+   <div class="list" id="list"></div>
+   <div class="empty" id="empty" hidden>No hay actividades en este filtro.</div>
+   <p class="note">La formación transversal (idiomas, ofimática, prevención de riesgos, gestión, comunicación, calidad, desarrollo personal…) cuenta como máximo 10 créditos. La calculadora la deduce del campo «Temàtica». Si no coincide con lo que te ha dicho tu gestor, cámbiala con el interruptor y el total se actualiza.</p>
+  </section>
+ </div>
+
+ <div class="bento">
+  <section class="t rules">
+   <h2>Qué puntúa y qué no</h2>
+   <div class="two">
+    <div><h3><i style="background:var(--ok)"></i>Puntúa</h3><ul>
+     <li>Presencial o videoconferencia: 0,08 créditos/h.</li>
+     <li>Online con certificado de aprovechamiento: 0,06 créditos/h.</li>
+     <li>Jornadas y sesiones clínicas acreditadas (CCFCPS o SNS): 0,08 créditos/h.</li>
+     <li>Postgrado de título propio: 0,08/h, hasta 4. Máster de título propio: 0,08/h, hasta 6.</li>
+     <li>Títulos oficiales de idiomas, según tu categoría (transversal).</li>
+    </ul></div>
+    <div><h3><i style="background:var(--bad)"></i>No puntúa</h3><ul>
+     <li>Menos de 1 h (ICS/IES/DGORS) o de 4 h (otros organismos).</li>
+     <li>Online sin aprovechamiento.</li>
+     <li>Combinaciones organismo–acreditación fuera de la tabla.</li>
+     <li>Actividades no validadas en SGRH.</li>
+     <li>Lo transversal por encima de 10.</li>
+    </ul></div>
+   </div>
+   <details class="more"><summary>Ver todos los detalles</summary>
+    <div class="two">
+     <ul>
+      <li>Semipresenciales: la parte presencial a 0,08 y la parte a distancia a 0,06. Si no consta el reparto, todo cuenta como a distancia.</li>
+      <li>Catalán D: 2 para todos. Catalán B: 2 para aux. de enfermería, soporte y oficios. Catalán C: 2 para aux. de enfermería, técnicos especialistas, soporte y oficios. Para el resto de grupos, los niveles B y C valen 0.</li>
+      <li>Lenguajes específicos de catalán: 0,08 créditos/h (administrativo y jurídico, hasta 4,8; comercial y corrección de textos, hasta 3,2). Inglés, francés y alemán: B1/B2, 2; C1/C2, 3. Solo cuenta el nivel más alto de cada idioma.</li>
+     </ul>
+     <ul>
+      <li>Jornadas no acreditadas, congresos, conferencias, seminarios, mesas redondas y estancias formativas.</li>
+      <li>Cursos para preparar un título de idiomas (sí puntúa el título).</li>
+      <li>Cursos de servicios del ICS que no constan en el plan anual de formación.</li>
+     </ul>
+    </div>
+   </details>
+  </section>
+  <section class="t levels">
+   <h2>Mínimo total por nivel</h2>
+   <table><thead><tr><th>Nivel</th><th>Años</th><th>Tit. sup.</th><th>Dipl.</th><th>Gest./FP</th></tr></thead><tbody id="lv"></tbody></table>
+   <p class="sub" style="margin-top:10px">Formación es el único factor con mínimo propio: 7 créditos de Formación Continuada.</p>
+  </section>
+  <section class="t priv">
+   <h2>Privacidad</h2>
+   <p>El PDF se lee en tu navegador: no se envía a ningún servidor ni se guarda. Solo se usan Formació continuada, los títulos de idiomas y tu categoría. Al recargar o pulsar «Borrar todo», todo desaparece.</p>
+  </section>
+  <section class="t guide">
+   <h2>Aviso</h2>
+   <p>Herramienta no oficial y orientativa, hecha a partir de la «Guia informativa carrera professional ICS – versió gestors» (actualización 04/2026). No valora certificados habilitantes, Diploma de Sanidad ni la nivelación ATS-DI. La valoración definitiva la hace tu gerencia.</p>
+  </section>
+ </div>
+</div>
+
+<script>
+{
+const ACR={AP:'Administració pública estatal o autonòmica',AIS:'Autoritzada o declarada d’interès sanitari',MATEIX:'El mateix organisme',EUR:'Entitats europees o internacionals',NOSAN:'Òrgans acreditadors de FC no sanitària',AFEDAP:'AFEDAP (FFC / AFCAP)',FORCEM:'FORCEM, FSE…',UNIV:'Universitat',CCFC:'Consell Català de FC de les professions sanitàries',SNS:'Òrgans acreditadors del SNS'};
+const s=x=>x.split(' ');
+const all=s('AP AFEDAP AIS FORCEM NOSAN UNIV MATEIX EUR SNS CCFC');
+const COMBO={
+ curs:{ICS:all,ADMP:all,UNI:s('AP AIS MATEIX EUR NOSAN SNS CCFC'),ALT:s('AP AFEDAP FORCEM NOSAN UNIV SNS CCFC'),ESS:s('AP AFEDAP FORCEM NOSAN UNIV SNS CCFC'),ESC:s('AP AFEDAP FORCEM NOSAN UNIV SNS CCFC'),SIND:s('AP AFEDAP AIS FORCEM NOSAN UNIV SNS CCFC'),COL:s('AP AFEDAP AIS FORCEM NOSAN UNIV SNS CCFC'),LOC:s('AP AIS MATEIX EUR NOSAN UNIV SNS CCFC'),CDO:s('AP MATEIX EUR NOSAN UNIV SNS CCFC'),AGPUB:s('AP AFEDAP MATEIX EUR FORCEM NOSAN UNIV SNS CCFC'),AGPRIV:s('AP AFEDAP FORCEM NOSAN UNIV SNS CCFC')},
+ jornada:{},
+ sessio:{ICS:s('CCFC SNS'),INST:s('CCFC SNS'),ESS:s('CCFC SNS')},
+ post:{UNI:s('AP MATEIX NOSAN CCFC SNS'),FUNDU:s('AP MATEIX NOSAN CCFC SNS UNIV'),ADMP:s('UNIV AP SNS CCFC NOSAN MATEIX'),AGPUB:s('UNIV AP SNS CCFC NOSAN MATEIX'),AGPRIV:s('UNIV AP SNS CCFC NOSAN'),ALT:s('UNIV AP SNS CCFC NOSAN'),ESC:s('UNIV AP SNS CCFC NOSAN FORCEM AFEDAP')}
+};
+for(const o of s('ICS UNI ADMP LOC AGPUB AGPRIV ALT CDO COL ESS ESC SIND'))COMBO.jornada[o]=s('CCFC SNS');
+COMBO.master=COMBO.post;
+const TIPUS={curs:'Curso / taller',jornada:'Jornada',sessio:'Sesión clínica',post:'Postgrado',master:'Máster'};
+const MODS={curs:['pres','video','semi','online'],jornada:['pres','video'],sessio:['pres','video'],post:['pres','video','semi','online'],master:['pres','video','semi','online']};
+const LV=[[5,40,40,35],[11,65,55,50],[18,90,70,60],[25,110,90,80]];
+const MIN=7,TCAP=10,FMAX=20;
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const f2=n=>n.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2});
+const norm=t=>String(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[’'`´·.]/g,'').replace(/\s+/g,' ').trim().toLowerCase();
+
+/* ---------- Mapeo de los textos de SGRH a las categorías de la guía ---------- */
+function mapTipus(t){t=norm(t);
+ if(/sessi/.test(t))return'sessio';
+ if(/jornad/.test(t))return'jornada';
+ if(/mestratge|master/.test(t))return'master';
+ if(/postgrau|postgrado|diploma de postgrau/.test(t))return'post';
+ if(/curs|taller|curso/.test(t))return'curs';
+ return'';}
+function mapMod(t){t=norm(t);
+ if(/semi/.test(t))return'semi';
+ if(/video/.test(t))return'video';
+ if(/on-?line|distanc|virtual/.test(t))return'online';
+ if(/presencial/.test(t))return'pres';
+ return'';}
+function mapOrg(t){t=norm(t);
+ if(/fundaci.*conveni.*universitat/.test(t))return'FUNDU';
+ if(/\bics\b|\bies\b|institut catala de la salut|dgors/.test(t))return'ICS';
+ if(/universitat|universidad/.test(t))return'UNI';
+ if(/local/.test(t))return'LOC';
+ if(/(agenci|fundaci).*privad|privad.*(agenci|fundaci)/.test(t))return'AGPRIV';
+ if(/(agenci|fundaci)/.test(t))return'AGPUB';
+ if(/centres? docents?/.test(t))return'CDO';
+ if(/colegi|col legi|collegi/.test(t))return'COL';
+ if(/sindica/.test(t))return'SIND';
+ if(/escol.*negoci/.test(t))return'ESC';
+ if(/sector sanitari/.test(t))return'ESS';
+ if(/instituci.*sanitari/.test(t))return'INST';
+ if(/administraci|admin/.test(t))return'ADMP';
+ if(/altres/.test(t))return'ALT';
+ return'';}
+function mapAcr(t){t=norm(t);
+ if(/mateix/.test(t))return'MATEIX';
+ if(/consell catala|ccfcps/.test(t))return'CCFC';
+ if(/sistema nacional|\bsns\b/.test(t))return'SNS';
+ if(/no sanitari/.test(t))return'NOSAN';
+ if(/afedap|afcap|\bffc\b/.test(t))return'AFEDAP';
+ if(/forcem|\bfse\b|fundae|tripartit/.test(t))return'FORCEM';
+ if(/europe|internacional/.test(t))return'EUR';
+ if(/interes sanitari|autoritzad/.test(t))return'AIS';
+ if(/universitat/.test(t))return'UNIV';
+ if(/administraci/.test(t))return'AP';
+ return'';}
+const TRANS=/sistemes d?informaci|prevenci|risc|salut laboral|ofimat|idiom|angles|catala|normativ|organitzaci.*sistema|gesti|administraci|comunicaci|qualitat|desenvolupament|habilitats|millora personal|lideratge|igualtat|web 2|digital|emergenc|maltractament|salut ambiental|reanimaci|suport vital/;
+// Algunas temáticas transversales son específicas según la categoría (guía, p. 8). Criterio observado en las valoraciones del ICS:
+const isAdmin=t=>/administrati|administrativ|gestio|telefonist|secretari/.test(norm(t));
+const isSanit=t=>/metge|facultatiu|infermer|diplomat|llevador|fisioterap|tecnic(a)? especialista|tecnic(a)? superior sanitari|auxiliar d?e? ?infermeria|tcai|tcae|farmac|odontol|psicol/.test(norm(t));
+function transOf(tema,cat){const t=norm(tema);if(!t||!TRANS.test(t))return false;
+ if(isAdmin(cat)&&!isSanit(cat)&&/ofimat|normativ|comunicaci|metodologia i tecniques de qualitat|recursos humans|dret|suport administratiu|administraci|gesti/.test(t))return false;
+ if(isSanit(cat)&&/maltractament|salut ambiental|reanimaci|suport vital/.test(t))return false;
+ return true}
+function hoursOf(t){t=norm(t).replace(',', '.');const n=parseFloat((t.match(/[\d.]+/)||[''])[0]);if(isNaN(n))return 0;return /minut/.test(t)?n/60:n}
+function dateOf(t){const m=[...String(t).matchAll(/(\d{1,2})\/(\d{1,2})\/(\d{4})/g)];const x=m[m.length-1];return x?`${x[3]}-${x[2].padStart(2,'0')}-${x[1].padStart(2,'0')}`:''}
+
+/* ---------- Lectura del PDF ---------- */
+const LABELS=[['codi','codi'],['estat','estat'],['tipus dactivitat','tipus'],['modalitat','mod'],['rol del subjecte','rol'],['tipus dorganisme','org'],['activitat acreditada','acr'],['tematica','tema'],['nom de lactivitat','nom'],['nom de la titulacio','nom'],['data de finalitzacio','data'],['nombre dhores','dur'],['nombre de credits','cred'],['num resolucio','res'],['nom descriptiu','nom'],['denominacio','nom'],['entitat organitzadora','ent'],['data dimparticio','data'],['durada','dur'],['certificat daprofitament','aprof'],['hores presencials','hpres'],['categoria','cat'],['idioma','idioma'],['nivell','nivell'],['tipus de titol','titol'],['titol','titol'],['certificat de nivell','titol'],['data dobtencio','data'],['data dexpedicio','data'],['data','data'],['hores','dur'],['organisme','org']];
+const keyOf=l=>{const n=norm(l);for(const[k,v]of LABELS)if(n.startsWith(k))return v;return null};
+async function loadPdfjs(){
+ if(window.pdfjsLib)return;
+ const add=src=>new Promise((ok,ko)=>{const sc=document.createElement('script');sc.src=src;sc.onload=ok;sc.onerror=()=>ko(new Error('No se pudo cargar el lector de PDF. Revisa la conexión.'));document.head.appendChild(sc)});
+ await add('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');
+ await add('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js');
+ pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+}
+async function pdfLines(buf,onPage){
+ const doc=await pdfjsLib.getDocument({data:buf,isEvalSupported:false}).promise;const out=[];
+ for(let p=1;p<=doc.numPages;p++){
+  onPage(p,doc.numPages);
+  const pg=await doc.getPage(p),ph=pg.view[3]-pg.view[1]||842,tc=await pg.getTextContent();
+  const rows=[];
+  for(const it of tc.items){
+   const [a,b,c]=it.transform;if(Math.abs(b)>0.01||Math.abs(c)>0.01||!it.str.trim())continue; // descarta la marca de agua en diagonal
+   const y=it.transform[5],x=it.transform[4];
+   let r=rows.find(r=>Math.abs(r.y-y)<2.5);if(!r)rows.push(r={y,items:[]});
+   r.items.push({x,s:it.str,f:it.fontName,h:Math.round(Math.hypot(it.transform[2],it.transform[3])*10)/10||it.height||0});
+  }
+  rows.sort((a,b)=>b.y-a.y);
+  for(const r of rows){r.items.sort((a,b)=>a.x-b.x);r.items.page=p;r.items.edge=r.y>ph*.9||r.y<ph*.08;out.push(r.items)}
+ }
+ // quitar cabeceras y pies de página: líneas en el margen que se repiten en varias páginas, números de página y fecha de impresión
+ const key=l=>norm(l.map(i=>i.s).join(' ')).replace(/\d+/g,'#');
+ const pages={};for(const l of out)if(l.edge)(pages[key(l)]??=new Set()).add(l.page);
+ return out.filter(l=>{const t=key(l);if(/^(pagina|pag) ?#|^# ?(de|\/) ?#$|^#$|data dimpressio|data dimpresio/.test(t))return false;return !(l.edge&&doc.numPages>1&&pages[t].size>1)});
+}
+function parse(lines){
+ const recs=[],meta={};let cur=null,last=null,vx=null,sec='',secT='',group='',lf=null;
+ // apartados principales del currículum: solo interesa «Formació continuada» y sus subapartados
+ const GROUP=/^(dades personals|dades academiques|exp(eriencia)? laboral|experiencia professional|formacio continuada$|formacio reglada|docencia|recerca|altres coneixements|altres certificacions|idiomes$|publicacions)/;
+ const head=(raw,n)=>{if(GROUP.test(n))group=/^formacio continuada$/.test(n)?'fc':'other';sec=n;secT=raw;cur=null;last=null};
+ const txt=it=>it.map(i=>i.s).join(' ').replace(/\s+/g,' ').trim();
+ const hs=lines.flat().map(i=>i.h).filter(Boolean).sort((a,b)=>a-b),med=hs[Math.floor(hs.length/2)]||0;
+ for(const items of lines){
+  const whole=txt(items);
+  // ¿línea de encabezado de sección?
+  const nw=norm(whole);
+  // título de apartado: letra claramente más grande que el texto normal
+  if(med&&items.every(i=>i.h>med*1.2)&&nw.length<90&&!/^\d+$/.test(nw)){head(whole,nw);continue}
+  if(items.length&&(items.length===1||!keyOf(whole))&&/^(formacio|docencia|recerca|publicaci|idiomes|coneixements? didiomes|dades|titols?|mestratges?|postgraus?|diploma|certificats|exp|altres|activitat|congres|projecte|estad)/.test(nw)&&nw.length<70){head(whole,nw);continue}
+  // separar etiqueta y valor
+  let lab='',val='';
+  // la tipografía de las etiquetas se aprende de la línea «Codi»
+  if(!lf&&items.length>1&&norm(items[0].s)==='codi')lf=items[0].f;
+  if(lf&&items.some(i=>i.f===lf)&&items.some(i=>i.f!==lf)){lab=txt(items.filter(i=>i.f===lf));val=txt(items.filter(i=>i.f!==lf))}
+  else if(lf&&items.every(i=>i.f===lf)&&keyOf(whole)){lab=whole;val=''}
+  else if(lf&&items.every(i=>i.f!==lf)){lab='';val=whole}
+  else if(vx!=null){lab=txt(items.filter(i=>i.x<vx-3));val=txt(items.filter(i=>i.x>=vx-3))}
+  let k=keyOf(lab)||null;
+  if(!k&&!(lf&&items.every(i=>i.f!==lf))){const k2=keyOf(whole);if(k2){k=k2;const L=LABELS.find(l=>l[1]===k2)[0];
+    // calcular la columna de valores a partir de la primera línea con varias piezas
+    if(items.length>1){const first=items.findIndex((_,i)=>keyOf(txt(items.slice(0,i+1)))===k2&&norm(txt(items.slice(0,i+1))).length>=L.length);if(first>-1&&items[first+1]){vx=items[first+1].x;lab=txt(items.slice(0,first+1));val=txt(items.slice(first+1))}}
+    if(!val){val=whole.slice(whole.length-norm(whole).length+L.length).trim()}
+  }}
+  if(k==='cat'){if(!meta.cat&&val)meta.cat=val;last=null;continue}
+  if(!k&&cur&&last&&!lab&&val&&(['nom','org','acr','tema','ent','titol','nivell','idioma'].includes(last)||/^x_observacions/.test(last)||!cur.f[last])){cur.f[last]=(cur.f[last]+' '+val).trim();continue}
+  const key=k||(lab&&val&&norm(lab).length<60?'x_'+norm(lab):null);
+  if(!key){last=null;continue}
+  // una ficha nueva empieza con «Codi», después de un título de apartado o cuando se repite un campo
+  if(key==='codi'||!cur||cur.f[key]!==undefined){cur={sec,secT,group,f:{}};recs.push(cur)}
+  cur.f[key]=val;last=key;
+ }
+ recs.meta=meta;
+ return recs;
+}
+function toItem(r){
+ const f=r.f,vals=Object.entries(f).filter(([k])=>k!=='data'&&k!=='estat').map(([,v])=>v).join(' ').replace(/institut catal[àa] de la salut/gi,'');
+ const o={codi:f.codi||'',nom:(f.nom||'').trim()||[f.tipus||'Actividad',f.codi?'código '+f.codi:''].filter(Boolean).join(' · ')+' (sin nombre en el PDF)',estat:f.estat||'',rol:f.rol||'',tipusT:f.tipus||'',modT:f.mod||'',orgT:f.org||'',acrT:f.acr||'',tema:f.tema||'',data:dateOf(f.data||''),dataT:f.data||'',hores:hoursOf(f.dur||''),hpres:f.hpres?hoursOf(f.hpres):'',aprof:/^s[ií]/i.test((f.aprof||'').trim()),sec:r.sec,idioma:f.idioma||'',nivell:f.nivell||'',titol:f.titol||'',all:vals,lang:/idiom/.test(r.sec||'')||/idiom|titol oficial|certificat de nivell/.test(norm(f.tipus))||!!f.idioma||(!f.codi&&!!langOf(vals)&&/\b(a1|a2|b1|b2|c1|c2|[abcd])\b|nivell|sufici|elemental|intermedi/.test(norm(vals))),trans:/idiom/.test(r.sec||'')||/idiom|titol oficial|certificat de nivell/.test(norm(f.tipus))||!!f.idioma||(!f.codi&&!!langOf(vals)&&/\b(a1|a2|b1|b2|c1|c2|[abcd])\b|nivell|sufici|elemental|intermedi/.test(norm(vals)))||TRANS.test(norm(f.tema))};
+ o.secT=r.secT||'';o.group=r.group||'';o.cred=f.cred||'';o.res=(f.res||'').trim();o.obsG=Object.entries(f).filter(([k])=>/^x_observacions gestor/.test(k)).map(([,v])=>v).join(' ').trim();
+ if(/mestratg|postgrau|master/.test(r.sec||'')){o.tipusT=f.nivell||f.tipus||'Postgrau';o.master=true;o.lang=false;o.trans=TRANS.test(norm(f.tema))}
+ if(!o.hores){const obs=Object.entries(f).filter(([k])=>/^x_observacions/.test(k)).map(([,v])=>v).join(' ');const m=obs.match(/(\d+(?:[.,]\d+)?)\s*(?:h\b|hores|horas|hours)/i);if(m){o.hores=parseFloat(m[1].replace(',','.'));o.horesObs=true}}
+ if(o.lang&&!(f.nom||'').trim())o.nom='Títol oficial d’idiomes · '+(LNAME[langOf(vals)]||f.idioma||f.tipus||'');
+ return o;
+}
+
+
+/* ---------- Títulos de idiomas ---------- */
+const GRP={auxinf:'Auxiliar de enfermería',tecesp:'Técnico especialista',suport:'Personal de soporte',ofici:'Personal de oficios',resta:'Resto de grupos'};
+function mapCat(t){t=norm(t);
+ if(/auxiliar d?e? ?infermeria|auxiliar de enfermeria|tcai|tcae/.test(t))return'auxinf';
+ if(/tecnic(a)? especialista|tecnic(a)? superior sanitari|\btes\b/.test(t))return'tecesp';
+ if(/zelador|celador|\bsuport\b/.test(t))return'suport';
+ if(/ofici|cuiner|cuina|bugader|planxador|costurer|mecanic|electricista|fuster|pintor|conductor|calefactor|operari|\bpeo\b|paleta|lampista/.test(t))return'ofici';
+ if(/auxiliar administrativ|metge|facultatiu|infermer|diplomat|fisioterapeut|llevador|tecnic(a)? de gestio|tecnic(a)? superior|administratiu|administrativa|treballador(a)? social|farmac|odontoleg|psicoleg|titulat|grup|gestio/.test(t))return'resta';
+ return'';}
+function langOf(t){t=norm(t);if(/catala/.test(t))return'catala';if(/angles|ingles|english/.test(t))return'angles';if(/frances|french/.test(t))return'frances';if(/alemany|aleman|german/.test(t))return'alemany';return''}
+const LNAME={catala:'Català',angles:'Anglès',frances:'Francès',alemany:'Alemany'};
+function evalLang(c,r){
+ const all=c.all||[c.idioma,c.titol,c.nivell,c.nom].join(' '),lg=langOf(c.idioma||all),lv=norm(c.nivell||all),h=+c.hores||0;
+ r.trans=true;r.lg=lg;
+ if(!lg){r.ok=false;r.kind='warn';r.why.push(`Idioma «${c.idioma||c.nom}»: la guía solo valora catalán, inglés, francés y alemán`);return r}
+ if(lg==='catala'){
+  const sp=/administratiu|administrativ/.test(norm(all))?['Llenguatge administratiu',4.8]:/juridic/.test(norm(all))?['Llenguatge jurídic',4.8]:/comercial/.test(norm(all))?['Llenguatge comercial',3.2]:/correcci/.test(norm(all))?['Correcció de textos',3.2]:null;
+  if(sp){
+   r.lkey='cat-'+sp[0];
+   if(!h){r.ok=false;r.kind='warn';r.why.push(`${sp[0]}: se valora por horas (0,08/h) y no consta la duración`);return r}
+   let cr=h*.08;r.calc=`${sp[0]}: ${fh(h)} h × 0,08`;if(cr>sp[1]){r.calc+=` → tope ${f2(sp[1])}`;cr=sp[1]}
+   r.cr=cr;return r}
+  const L=/\bc2\b/.test(lv)?'D':/\bc1\b/.test(lv)?'C':/\bb[12]\b/.test(lv)?'B':/\(d\)|nivell d\b|nivel d\b|^d$|superior/.test(lv)?'D':/\(c\)|nivell c\b|nivel c\b|^c$|sufici/.test(lv)?'C':/\(b\)|nivell b\b|nivel b\b|^b$|intermedi/.test(lv)?'B':'';
+  r.lkey='cat';r.lrank={B:1,C:2,D:3}[L]||0;r.lvl=L;
+  if(!L){r.ok=false;r.kind='warn';r.why.push(`No reconozco el nivel «${c.nivell||c.titol}». Se valoran B, C y D (o B1, C1, C2)`);return r}
+  if(L==='D'){r.cr=2;r.calc='Català nivell D: 2 (todas las categorías)';return r}
+  const ok=L==='B'?['auxinf','suport','ofici']:['auxinf','tecesp','suport','ofici'];
+  if(!grp){r.ok=false;r.kind='warn';r.why.push(`Català nivell ${L}: depende de la categoría profesional y no la he podido leer del PDF${catT?` («${catT}»)`:''}`);return r}
+  if(!ok.includes(grp)){r.ok=false;r.kind='bad';r.why.push(`Para tu categoría (${catT||GRP[grp]}), el catalán nivel ${L} vale 0: en la tabla solo puntúa a ${L==='B'?'auxiliares de enfermería, soporte y oficios':'auxiliares de enfermería, técnicos especialistas, soporte y oficios'}. Para tu grupo hace falta el nivel D (C2), que vale 2`);r.calc=`Català nivell ${L} · ${GRP[grp]}: 0`;return r}
+  r.cr=2;r.calc=`Català nivell ${L} · ${GRP[grp]}: 2`;return r}
+ const L=/\bc1\b|\bc2\b/.test(lv)?'C':/\bb1\b|\bb2\b/.test(lv)?'B':'';
+ r.lkey=lg;r.lrank=L==='C'?2:L==='B'?1:0;
+ if(!L){r.ok=false;r.kind='warn';r.why.push(`No reconozco el nivel «${c.nivell||c.titol}». Se valoran B1, B2, C1 y C2`);return r}
+ r.cr=L==='C'?3:2;r.calc=`${LNAME[lg]} ${L==='C'?'C1/C2':'B1/B2'}: ${r.cr}`;return r;
+}
+let grp='',catT='',hasRes=false;
+
+/* ---------- Valoración ---------- */
+function estatOk(c,no){
+ const e=norm(c.estat);if(!e||/^(correct|c$|c |cc|au)/.test(e))return true;
+ if(/aii|incomplet|incorrect/.test(e))no(`Estado «${c.estat}»: la documentación acreditativa es incompleta o incorrecta, así que no cuenta`);
+ else if(/dup/.test(e))no(`Estado «${c.estat}»: es un duplicado de otra entrada`);
+ else if(/anul/.test(e))no(`Estado «${c.estat}»: certificación anulada`);
+ else if(/pendent|pva|pcl/.test(e))no(`Estado «${c.estat}»: todavía no está validado en SGRH. Cuando lo validen, contará`,'warn');
+ else no(`Estado en SGRH: «${c.estat}». Solo cuenta lo validado (C)`,'warn');
+ return false}
+const fh=h=>f2(h).replace(',00','');
+function evalC(c,per){
+ const r={cr:0,ok:true,why:[],warn:[],kind:'ok',calc:''};
+ const tipus=mapTipus(c.tipusT),mod=mapMod(c.modT),org=mapOrg(c.orgT),acr=mapAcr(c.acrT),h=+c.hores||0;
+ const no=(m,kind='bad')=>{r.ok=false;r.why.push(m);if(r.kind!=='bad'&&r.kind!=='out')r.kind=kind};
+ if(per.range){
+  if(!c.data)no('No consta la fecha: no sé si entra en el periodo','warn');
+  else if(per.desde&&c.data<per.desde||per.fins&&c.data>per.fins){r.ok=false;r.kind='out';r.why=['Fuera del periodo elegido'];return r}
+ }
+ if(c.lang){if(!estatOk(c,no))return r;return evalLang(c,r)}
+ if(c.rol&&!/alumn|assist|discent|participant/.test(norm(c.rol)))no(`Rol «${c.rol}»: no cuenta como formación recibida`,'warn');
+ estatOk(c,no);
+ const nt=norm(c.nom+' '+c.tipusT);
+ if(/congr|meeting/.test(nt)){no('No se valora la asistencia a congresos o meetings');return r}
+ if(/registre central de delinquents|certificacio negativa/.test(nt)){no('Es un requisito para ejercer, no un mérito');return r}
+ if(!tipus){no(`Tipo de actividad «${c.tipusT}»: esta calculadora no lo valora`,'warn');return r}
+ if(/(servei|departament).*(centre|hospital|sanitari)/.test(norm(c.orgT)))no('No se valoran las actividades organizadas por servicios o departamentos de centros sanitarios');
+ else if(!org)no(`No reconozco el tipo de organismo «${c.orgT}». Revísalo con tu gestor`,'warn');
+ if(!acr)no(`No reconozco la acreditación «${c.acrT}». Revísalo con tu gestor`,'warn');
+ if(tipus==='jornada'||tipus==='sessio'){if(acr&&acr!=='CCFC'&&acr!=='SNS')no(`Solo se valoran las ${tipus==='jornada'?'jornadas presenciales':'sesiones clínicas'} acreditadas por los órganos oficiales (CCFCPS o SNS). Esta consta como «${c.acrT}»`)}
+ else if(org&&acr&&!(COMBO[tipus][org]||[]).includes(acr))no(`La combinación organismo «${c.orgT}» + acreditación «${c.acrT}» no es valorable para ${TIPUS[tipus].toLowerCase()}`);
+ if((acr==='CCFC'||acr==='SNS')&&hasRes&&!c.res)no('Es una actividad acreditada y no consta el número de resolución de la acreditación: sin él no puntúa. Añádelo en SGRH','warn');
+ if(!mod)no(`No reconozco la modalidad «${c.modT}»`,'warn');
+ else if(!MODS[tipus].includes(mod))no(`Modalidad «${c.modT}» no valorable para ${TIPUS[tipus].toLowerCase()}`);
+ const min=tipus==='curs'||tipus==='sessio'?(org==='ICS'?1:4):tipus==='jornada'?4:0;
+ if(h<=0)no(`No consta la duración en horas${c.cred?` (el PDF solo indica ${c.cred} del curso, que no son horas)`:''}. Revisa las horas en el certificado`,'warn');
+ if(c.horesObs)r.warn.push('La duración no consta como campo; se han usado las horas de las observaciones');else if(h<min)no(`Dura ${fh(h)} h y el mínimo para este organismo es ${min} h`);
+ const nn=norm(c.nom);
+ if(/\b(nivell|nivel)\s*(a|b|c|d|a1|a2|b1|b2|c1|c2)\b|preparaci.*(titol|examen|certificat)/.test(nn))no('Parece un curso para obtener un título de idioma: no puntúa (sí puntúa el título oficial)','warn');
+ let cr=0,calc='';
+ if(tipus==='post'||tipus==='master'){cr=h*.08;calc=`${fh(h)} h × 0,08`;const cap=tipus==='post'?4:6;if(cr>cap){calc+=` = ${f2(cr)} → tope ${cap}`;r.warn.push(`Tope de ${cap} créditos por ${TIPUS[tipus].toLowerCase()}`);cr=cap}}
+ else if(mod==='online'){if(!c.aprof)no('Online sin certificado de aprovechamiento');cr=h*.06;calc=`${fh(h)} h × 0,06 (online)`}
+ else if(mod==='semi'){const hp=Math.min(+c.hpres||0,h),hd=h-hp;
+  if(!(+c.hpres))r.warn.push('No consta el reparto presencial/distancia: todo cuenta como a distancia');
+  if(!c.aprof&&hd>0){if(hp>0){r.warn.push('Sin aprovechamiento solo cuenta la parte presencial');cr=hp*.08;calc=`${fh(hp)} h × 0,08 (solo parte presencial)`}else no('Semipresencial sin certificado de aprovechamiento')}
+  else{cr=hp*.08+hd*.06;calc=(hp?`${fh(hp)} h × 0,08 + `:'')+`${fh(hd)} h × 0,06`}}
+ else{cr=h*.08;calc=`${fh(h)} h × 0,08 (${mod==='video'?'videoconferencia':'presencial'})`}
+ const lcap=/llenguatge (administratiu|juridic)/.test(nn)?4.8:/llenguatge comercial|correcci.*textos/.test(nn)?3.2:0;
+ if(lcap&&cr>lcap){calc+=` → tope ${f2(lcap)}`;r.warn.push(`Lenguaje específico de catalán: máximo ${f2(lcap)} créditos`);cr=lcap}
+ if(c.obsG)r.warn.push(`Nota del gestor en SGRH: «${c.obsG}»`);
+ r.cr=r.ok?cr:0;r.calc=r.ok?calc:'No suma';
+ if(r.ok&&r.warn.length)r.kind='okw';
+ return r;
+}
+
+
+
+/* ---------- Informe oficial «Llistat de detall de mèrits» ---------- */
+const isFitxa=lines=>lines.slice(0,40).some(l=>/llistat de detall de merits|merits valorats/.test(norm(l.map(i=>i.s).join(' '))));
+const RSN=[
+ [/congressos|meetings/,'No se valora la asistencia a congresos o meetings'],
+ [/no validat/,'El mérito no está validado en SGRH'],
+ [/no acreditat o acreditat de forma incompleta/,'Falta la documentación acreditativa o es incompleta o incorrecta'],
+ [/hores siguin >= ?4/,'Hace falta un mínimo de cuatro horas, el certificado de aprovechamiento (si es online) y, si es acreditada, el número de resolución de la acreditación'],
+ [/ccfps|ccfcps|o sns/,'Tenía que estar acreditada por el CCFCPS o el SNS'],
+ [/tematica del merit no es valora/,'La temática no se valora para esta categoría'],
+ [/requisit per lexercici/,'Es un requisito para ejercer, no un mérito'],
+ [/acreditacio de ladm publica|afedap|forcem/,'Por su organismo, tenía que estar acreditada por la Administración, una universidad o un órgano acreditador oficial (o financiada por AFEDAP/FORCEM o con declaración de interés sanitario)'],
+ [/serveis o departaments/,'No se valoran las actividades organizadas por servicios o departamentos de centros sanitarios'],
+ [/jornades presencials acreditades/,'Solo se valoran las jornadas presenciales acreditadas por los órganos oficiales'],
+ [/sessions cliniques/,'No se valora la docencia en sesiones clínicas'],
+];
+function parseFitxa(lines){
+ const num=s=>parseFloat(String(s).replace(',','.'))||0;
+ const HDR=/^(carrera professional|professional:|categoria:|ambit:|up:|campanya:|sollicitud:|sol licitud:|llistat de detall|pagina)/;
+ const out={items:[],tot:{},cat:''};let mode='',grp='',sec='',cur=null,lastR=false;
+ for(const l of lines){
+  const cells=l.map(i=>i.s.trim()).filter(Boolean),t=cells.join(' '),n=norm(t);
+  if(/^categoria:/.test(n)){out.cat=cells.slice(2).join(' ')||cells.slice(1).join(' ');continue}
+  if(HDR.test(n))continue;
+  if(/^merits valorats/.test(n)){mode='val';continue}
+  if(/^merits no valorats/.test(n)){mode='no';grp='';continue}
+  if(/^(formacio|docencia|recerca|activitat professional|compromis amb lorganitzacio)$/.test(n)){grp=n;cur=null;continue}
+  if(/^[tne*] (transversal|especifica|no aplica|valoracio)/.test(n))continue;
+  if(grp!=='formacio')continue;
+  if(/data realit/.test(n)){sec=cells[0];cur=null;continue}
+  let m;
+  if(mode==='val'&&(m=t.match(/^Subtotal Transversal[^:]*:\s*([\d.]+)/i))){out.tot.tr=num(m[1]);cur=null;continue}
+  if(mode==='val'&&(m=t.match(/^Subtotal Espec[ií]fic[^:]*:\s*([\d.]+)/i))){out.tot.esp=num(m[1]);cur=null;continue}
+  if(mode==='val'&&(m=t.match(/^Total Formaci[oó]:\s*([\d.]+)\s+([\d.]+)\s+([\d.]+)/i))){out.tot.calc=num(m[1]);out.tot.max=num(m[2]);out.tot.val=num(m[3]);cur=null;continue}
+  if(/^(sub)?total/.test(n)){cur=null;continue}
+  if(/^\d{5,9}$/.test(cells[0])){
+   const di=cells.findIndex(c=>/^\d{2}\/\d{2}\/\d{4}$/.test(c));
+   cur={codi:cells[0],nom:cells.slice(1,di>0?di:undefined).join(' '),data:di>0?dateOf(cells[di]):'',dataT:di>0?cells[di]:'',secT:sec,val:mode==='val',fx:true,motius:[]};
+   if(mode==='val'&&di>0){const rest=cells.slice(di+1);const nums=rest.filter(c=>/^[\d.]+$/.test(c));const tp=rest.find(c=>/^[TEN*]+$/.test(c))||'';cur.tp=tp;cur.pcalc=num(nums[0]);cur.pval=num(nums[2]??nums[0])}
+   out.items.push(cur);lastR=false;continue}
+  if(!cur)continue;
+  if(/^-/.test(t)){cur.motius.push(t.replace(/^-\s*/,''));lastR=true;continue}
+  if(lastR)cur.motius[cur.motius.length-1]+=' '+t;else cur.nom+=' '+t;
+ }
+ return out;
+}
+function fitxaItems(fx){
+ return fx.items.map(it=>{
+  const c={codi:it.codi,nom:it.nom,data:it.data,dataT:it.dataT,secT:it.secT,fx:true,trans:/T/.test(it.tp||''),tipusT:it.tp?(/T/.test(it.tp)?'Transversal':/E/.test(it.tp)?'Específica':'No aplica'):''};
+  if(it.val){c.r={cr:it.pval,ok:true,why:[],warn:[],kind:'ok',calc:`Puntuación oficial${it.pcalc!==it.pval?` (calculada ${f2(it.pcalc)})`:''}`}}
+  else{const es=it.motius.map(m=>{const k=RSN.find(([re])=>re.test(norm(m)));return k?k[1]:m});
+   c.r={cr:0,ok:false,why:[...new Set(es)],warn:[],kind:'bad',calc:'No suma',orig:it.motius}}
+  return c});
+}
+
+/* ---------- Estado ---------- */
+const $$=q=>document.querySelector(q);
+let items=null,fileName='',result=null,filter='all',fitxa=null;
+const per=()=>{const range=$$('input[name=per]:checked').value==='range';return{range,desde:range?$('desde').value+'-01-01':'',fins:range?$('fins').value+'-12-31':''}};
+const Y0=new Date().getFullYear();
+{const o=[];for(let y=Y0+1;y>=1985;y--)o.push(`<option value="${y}">${y}</option>`);$('desde').innerHTML=$('fins').innerHTML=o.join('');$('desde').value='2020';$('fins').value=String(Y0)}
+const fd=d=>d?d.split('-').reverse().join('/'):'';
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const cat=r=>r.ok?'ok':r.kind==='bad'?'bad':r.kind==='out'?'out':'rev';
+const CIRC=2*Math.PI*84;
+const smooth=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+
+function calculate(){
+ if(!items)return;
+ const p=per();
+ if(p.range&&p.desde&&p.fins&&p.desde>p.fins){$('prog').innerHTML='<span class="err">El año «Desde» es posterior al año «Hasta».</span>';return}
+ result={p,ev:items.map(c=>({c,r:c.fx?{...c.r,why:[...c.r.why],warn:[]}:evalC(c,p)}))};
+ const best={};for(const e of result.ev){const r=e.r;if(r.ok&&r.lrank!=null){if(!best[r.lkey]||r.lrank>best[r.lkey].r.lrank)best[r.lkey]=e}}
+ for(const e of result.ev){const r=e.r;if(e.c.lang&&!r.ok&&r.kind==='warn'&&r.lg&&!r.lrank){const o=result.ev.find(o=>o!==e&&o.r.lg===r.lg&&o.r.lrank);if(o){r.kind='bad';r.calc='No suma';r.why=[`Es otra entrada de ${LNAME[r.lg]} sin nivel reconocible. Ya se ha valorado tu título de ${LNAME[r.lg]}${o.r.lvl?' de nivel '+o.r.lvl:''} y solo cuenta uno por idioma`]}}}
+ for(const e of result.ev){const r=e.r;if(r.ok&&r.lrank!=null&&best[r.lkey]!==e){r.ok=false;r.kind='bad';r.cr=0;r.calc='No suma';r.why.push('Ya cuenta un nivel igual o más alto de este idioma (solo se valora el más alto)')}}
+ filter='all';
+ render();
+ (innerWidth<1000?$('score'):$('res')).scrollIntoView({behavior:smooth(),block:'start'});
+}
+
+function ring(v){
+ $('arc').setAttribute('stroke-dasharray',`${CIRC*Math.min(v,FMAX)/FMAX} ${CIRC}`);$('arc').style.opacity=v>0?1:0;
+ $('tick').setAttribute('transform',`rotate(${MIN/FMAX*360} 100 100)`);
+}
+
+function render(){
+ $('st1').classList.toggle('done',!!items);
+ $('st2').classList.toggle('done',!!items);
+ $('st3').classList.toggle('done',!!result);
+ $('calc').disabled=!items;
+ $('drop').classList.toggle('has',!!items);
+ $('dropT').textContent=items?fileName:'Elige o arrastra tu PDF';
+ $('dropS').textContent=items?'Pulsa para cambiar de PDF':'Currículum complet de SGRH';
+ $('dropIco').setAttribute('d',items?'M15 24l4 4 7-8':'M20 29V18m-5 5 5-5 5 5');
+ const sc=$('score');
+ $('res').hidden=!result;
+ if(!result){
+  sc.classList.add('idle');$('sPer').textContent=items?'PDF listo':'Todavía no hay cálculo';
+  $('sBig').textContent='–';ring(0);
+  $('sMsg').className='msg';$('sMsg').textContent=items?'Elige el periodo y pulsa CALCULAR':'Sube tu PDF y pulsa Calcular';$('need').innerHTML='';
+  return;
+ }
+ sc.classList.remove('idle');
+ const {p,ev}=result;
+ let esp=0,tr=0;const n={ok:0,bad:0,rev:0,out:0};
+ for(const{c,r}of ev){n[cat(r)]++;if(r.ok)(c.trans||c.lang)?tr+=r.cr:esp+=r.cr}
+ const trU=Math.min(tr,TCAP),sumA=esp+trU,fc=Math.round(Math.min(sumA,FMAX)*100)/100,falta=Math.max(0,MIN-fc);
+ const perTxt=fitxa?'Valoración oficial del ICS':p.range?(p.desde.slice(0,4)===p.fins.slice(0,4)?`Año ${p.desde.slice(0,4)}`:`De ${p.desde.slice(0,4)} a ${p.fins.slice(0,4)} (del ${fd(p.desde)} al ${fd(p.fins)})`):'Todo el currículum';
+ const over=sumA>FMAX+1e-9;
+ $('sPer').textContent=perTxt;
+ $('sBig').textContent=f2(fc);ring(fc);
+ $('sMsg').className='msg'+(falta>0?'':' ok');
+ $('sMsg').textContent=falta>0?`Te faltan ${f2(falta)} créditos`:over?`¡Cumples el mínimo! Tienes ${f2(sumA)}, pero cuentan 20 (el máximo)`:'¡Cumples el mínimo!';
+ const gap=falta>0?falta:FMAX-fc;
+ $('need').innerHTML=gap>0?`<div><strong>${Math.ceil(gap/.08-1e-9)} h</strong>presenciales${falta>0?'':' hasta 20'}</div><div><strong>${Math.ceil(gap/.06-1e-9)} h</strong>online con aprovechamiento${falta>0?'':' hasta 20'}</div>`+(falta>0&&tr>=TCAP?`<div class="wide">Ya llegas al tope de transversal: lo que falta debe ser formación específica de tu categoría o puesto.</div>`:''):'';
+
+ // resumen
+ $('resSub').textContent=`${perTxt} · ${ev.length} entradas leídas${catT?` · ${catT}`:''}`;
+ $('kEsp').textContent=f2(esp);$('kTr').textContent=f2(trU);$('kTrS').textContent=tr>TCAP?`tienes ${f2(tr)}, tope 10`:'tope 10';
+ $('kN').textContent=n.ok;$('kNS').textContent=`de ${ev.length} entradas`;
+ $('kTotL').textContent=over?'Total obtenido':'Total válido'; $('kTot').textContent=f2(over?sumA:fc);$('kTotS').textContent=falta>0?`mínimo 7 · faltan ${f2(falta)}`:over?`cuentan 20 (máximo) · mínimo 7 cumplido`:'mínimo 7 cumplido';
+ const pc=v=>Math.max(0,Math.min(100,v/FMAX*100));
+ $('mini').innerHTML=[['Puntúan',n.ok,'var(--ok)'],['No puntúan',n.bad,'var(--bad)'],['Revisar',n.rev,'var(--warn)'],['Fuera de periodo',p.range?n.out:'–','var(--mute)']].map(([l,v,c])=>`<div style="--c:${c}"><b>${v}</b><span>${l}</span></div>`).join('');
+ const espW=pc(Math.min(esp,FMAX)),trW=Math.min(pc(trU),100-espW);
+ $('scale').innerHTML=`<div class="track" role="img" aria-label="${f2(fc)} créditos de 20; mínimo 7"><i style="width:${espW}%;background:var(--blue)"></i><i style="width:${trW}%;background:#ff7aa8"></i></div>`+
+  `<div class="pin" style="left:calc(${pc(MIN)}% - 1px)"><em>Mínimo 7</em></div><div class="ticks"><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span></div>`;
+ const reasons={};for(const{r}of ev)if(cat(r)==='bad')for(const w of r.why){const k=w.split(':')[0].replace(/«[^»]*»/g,'…').replace(/\d+([,.]\d+)? h/,'X h');reasons[k]=(reasons[k]||0)+1}
+ const top=Object.entries(reasons).sort((a,b)=>b[1]-a[1]).slice(0,3);
+ const pl=(x,a,b)=>x===1?a:b;
+ $('expl').innerHTML=`<h2>Cómo se ha calculado</h2>`+
+  `<p>De ${ev.length} entradas, <strong>${n.ok} ${pl(n.ok,'puntúa','puntúan')}</strong>, ${n.bad} no ${pl(n.bad,'puntúa','puntúan')}${n.rev?`, ${n.rev} ${pl(n.rev,'está','están')} para revisar`:''}${p.range?` y ${n.out} ${pl(n.out,'queda','quedan')} fuera del periodo`:''}.</p>`+
+  (fitxa?'':`<p>Horas × 0,08 (presencial) o × 0,06 (online con aprovechamiento). Específica sin tope, más transversal hasta 10, con un máximo de 20.</p>`)+
+  `<p>${f2(esp)} + ${f2(trU)} = <strong>${f2(sumA)} créditos</strong>${over?`, pero en el factor Formación <strong>cuentan 20</strong>, que es el máximo`:''}. ${falta>0?`Te faltan ${f2(falta)} para el mínimo de 7.`:'Llegas al mínimo de 7.'}</p>`+
+  (fitxa?`<p>Este PDF es el <strong>informe oficial de mèrits</strong> («Llistat de detall de mèrits»): las puntuaciones son las que ha calculado el ICS, no una estimación.${fitxa.tot.calc!=null&&Math.abs(fitxa.tot.calc-sumA)>.005?` Ojo: el informe dice ${f2(fitxa.tot.calc)} y la suma de lo leído da ${f2(sumA)}.`:''}</p>`:'')+
+  (catT?`<p>Categoría: <strong>${esc(catT)}</strong>${grp?` (grupo «${GRP[grp]}» para el catalán)`:''}.</p>`:'')+
+  (top.length?`<p>No puntúa sobre todo por: ${top.map(([k,v])=>`${esc(k)} (${v})`).join('; ')}.</p>`:'');
+
+ // tarjetas
+ const F=[['all','Todas',ev.length],['ok','Puntúan',n.ok],['bad','No puntúan',n.bad],['rev','Revisar',n.rev],...(p.range?[['out','Fuera de periodo',n.out]]:[])].filter(f=>f[0]==='all'||f[2]);
+ if(!F.some(f=>f[0]===filter))filter='all';
+ $('chips').innerHTML=F.map(([k,l,v])=>`<button type="button" data-f="${k}" aria-pressed="${filter===k}">${l}<b>${v}</b></button>`).join('');
+ const vis=ev.map((e,i)=>({...e,i})).filter(e=>filter==='all'||cat(e.r)===filter);
+ const LAB={ok:'Puntúa',bad:'No puntúa',rev:'Revisar',out:'Fuera de periodo'};
+ let prevSec=null;
+ $('list').innerHTML=vis.map(({c,r,i})=>{
+  const sh=c.secT&&c.secT!==prevSec?`<h3 class="lhead">${esc(c.secT)}</h3>`:'';prevSec=c.secT;
+  const k=cat(r),why=[...r.why,...r.warn].map(esc).join('. ');
+  const pills=[`<span class="pill ${k==='out'?'':k}">${LAB[k]}${r.kind==='okw'?' (con aviso)':''}</span>`,`<span class="pill">${esc(fd(c.data)||'sin fecha')}</span>`];
+  if(c.fx){if(c.tipusT)pills.push(`<span class="pill">${esc(c.tipusT)}</span>`);pills.push('<span class="pill">Valoración oficial</span>')}
+  else if(c.lang)pills.push(`<span class="pill">Título de idioma</span>`);
+  else{pills.push(`<span class="pill">${esc(c.tipusT||'¿tipo?')}</span>`,`<span class="pill">${c.trans?'Transversal':'Específica'}</span>`,`<span class="pill">${esc(c.modT||'¿modalidad?')}</span>`);if(c.hores)pills.push(`<span class="pill">${esc(fh(c.hores))} h</span>`);if(c.aprof)pills.push('<span class="pill">Con aprovechamiento</span>')}
+  return sh+`<article class="item ${k}"><h3><span class="dot"></span>${esc(c.nom)}</h3><div class="cr">${f2(r.cr)}<small>créditos</small></div>`+
+   `<div class="meta">${pills.join('')}</div>`+
+   (c.lang||c.fx?'':`<div class="org">${esc(c.orgT)} · ${esc(c.acrT)}${c.tema?' · '+esc(c.tema):''}</div>`)+
+   (r.ok&&r.calc?`<div class="formula">${esc(r.calc)} = <strong>${f2(r.cr)}</strong></div>`:'')+
+   (why?`<p class="why">${why}</p>`:'')+
+   `</article>`}).join('');
+ $('empty').hidden=!!vis.length;
+ $('lt').textContent=`Curso a curso (${ev.length})`;
+}
+
+async function handle(file){
+ const P=$('prog');
+ if(!file)return;
+ if(!/pdf$/i.test(file.name)&&file.type!=='application/pdf'){P.innerHTML='<span class="err">Ese archivo no es un PDF.</span>';return}
+ items=null;result=null;render();
+ try{
+  P.textContent='Preparando el lector de PDF…';await loadPdfjs();
+  const lines=await pdfLines(await file.arrayBuffer(),(p,n)=>P.textContent=`Leyendo página ${p} de ${n}…`);
+  fitxa=null;
+  if(isFitxa(lines)){
+   const fx=parseFitxa(lines);
+   if(!fx.items.length){P.innerHTML='<span class="err">Es un informe de mèrits, pero no he encontrado mèrits de Formació.</span>';render();return}
+   fitxa=fx;items=fitxaItems(fx);fileName=file.name;catT=fx.cat;grp=mapCat(catT);
+   const nv=items.filter(c=>c.r.ok).length;
+   P.textContent=`Informe oficial de mèrits: ${nv} mèrits de Formació valorados y ${items.length-nv} no valorados${fx.tot.calc!=null?` · total ${f2(fx.tot.calc)}`:''}. Aquí no se aplica el periodo: es la valoración que ya te ha hecho el ICS.`;
+   render();return}
+  const recs=parse(lines);parse.lastMeta=recs.meta;
+  const seen=new Set(),out=[];
+  for(const r of recs){const it=toItem(r);const k=it.codi||it.nom+it.data;if(seen.has(k))continue;seen.add(k);out.push(it)}
+  const okSec=i=>!i.sec||/^formacio continuada|mestratg|postgrau|^titols? oficials? didiomes/.test(i.sec);
+  const fc=out.filter(i=>(i.group?i.group==='fc':true)&&okSec(i)&&(i.codi||i.lang));
+  if(!fc.length){P.innerHTML='<span class="err">No he encontrado cursos de «Formació continuada» en este PDF. ¿Es el PDF del currículum de SGRH?</span>';render();return}
+  catT=(parse.lastMeta?.cat||'').replace(/^professional:?\s*/i,'').replace(/\.+$/,'');for(const i of fc)if(!i.lang)i.trans=transOf(i.tema,catT);
+  items=fc;fileName=file.name;hasRes=fc.some(i=>i.res);
+  catT=(parse.lastMeta?.cat||'').replace(/^professional:?\s*/i,'').replace(/\.+$/,'');grp=mapCat(catT);
+  const ds=fc.map(i=>i.data).filter(Boolean).sort();
+  P.textContent=`${fc.length} entradas leídas${ds.length?`, del ${fd(ds[0])} al ${fd(ds[ds.length-1])}`:''}.${catT?` Categoría: ${catT}.`:''}`;
+  render();
+ }catch(e){P.innerHTML=`<span class="err">No he podido leer el PDF: ${esc(e.message||e)}</span>`;render()}
+}
+
+$('file').onchange=e=>{handle(e.target.files[0]);e.target.value=''};
+const d=$('drop');
+['dragenter','dragover'].forEach(t=>d.addEventListener(t,e=>{e.preventDefault();d.classList.add('on')}));
+['dragleave','drop'].forEach(t=>d.addEventListener(t,e=>{e.preventDefault();d.classList.remove('on')}));
+d.addEventListener('drop',e=>handle(e.dataTransfer.files[0]));
+document.querySelectorAll('input[name=per]').forEach(x=>x.onchange=()=>{const on=per().range;$('desde').disabled=$('fins').disabled=!on;$('dates').classList.toggle('off',!on);});
+$('calc').onclick=calculate;
+$('reset').onclick=()=>{fitxa=null;items=null;result=null;fileName='';filter='all';grp='';catT='';$('prog').textContent='';$$('input[name=per][value=all]').checked=true;$('desde').value='2020';$('fins').value=String(Y0);$('desde').disabled=$('fins').disabled=true;$('dates').classList.add('off');render();scrollTo({top:0,behavior:smooth()})};
+$('chips').onclick=e=>{const b=e.target.closest('button');if(b){filter=b.dataset.f;render()}};
+$('lv').innerHTML=LV.map((v,i)=>`<tr><td>${i+1}</td><td>${v[0]} o más</td><td>${v[1]}</td><td>${v[2]}</td><td>${v[3]}</td></tr>`).join('');
+render();
+}
+</script>
+</body>
+</html>
