@@ -393,13 +393,13 @@ function mapAcr(t){t=norm(t);
  if(/universitat/.test(t))return'UNIV';
  if(/administraci/.test(t))return'AP';
  return'';}
-const TRANS=/sistemes d?informaci|prevenci|risc|salut laboral|ofimat|idiom|angles|catala|normativ|organitzaci.*sistema|gesti|administraci|comunicaci|qualitat|desenvolupament|habilitats|millora personal|lideratge|igualtat|web 2|digital|emergenc|maltractament|salut ambiental|reanimaci|suport vital/;
+const TRANS=/sistemes d?informaci|tecnologies de la informaci|prevenci|risc|salut laboral|ofimat|idiom|angles|catala|normativ|organitzaci.*sistema|gesti|administraci|comunicaci|qualitat|desenvolupament|habilitats|millora personal|lideratge|igualtat|web 2|digital|emergenc|maltractament|salut ambiental|reanimaci|suport vital/;
 // Algunas temáticas transversales son específicas según la categoría (guía, p. 8). Criterio observado en las valoraciones del ICS:
 const isAdmin=t=>/administrati|administrativ|gestio|telefonist|secretari/.test(norm(t));
 const isSanit=t=>/metge|facultatiu|infermer|diplomat|llevador|fisioterap|tecnic(a)? especialista|tecnic(a)? superior sanitari|auxiliar d?e? ?infermeria|tcai|tcae|farmac|odontol|psicol/.test(norm(t));
 function transOf(tema,cat){const t=norm(tema);if(!t||!TRANS.test(t))return false;
  if(isAdmin(cat)&&!isSanit(cat)&&/ofimat|normativ|comunicaci|metodologia i tecniques de qualitat|recursos humans|dret|suport administratiu|administraci|gesti/.test(t))return false;
- if(isSanit(cat)&&/maltractament|salut ambiental|reanimaci|suport vital/.test(t))return false;
+ if(isSanit(cat)&&/maltractament|salut ambiental|reanimaci|suport vital|control (de la |d)?infecci/.test(t))return false;
  return true}
 function hoursOf(t){t=norm(t).replace(',', '.');const n=parseFloat((t.match(/[\d.]+/)||[''])[0]);if(isNaN(n))return 0;return /minut/.test(t)?n/60:n}
 function dateOf(t){const m=[...String(t).matchAll(/(\d{1,2})\/(\d{1,2})\/(\d{4})/g)];const x=m[m.length-1];return x?`${x[3]}-${x[2].padStart(2,'0')}-${x[1].padStart(2,'0')}`:''}
