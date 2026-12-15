@@ -449,7 +449,9 @@ function parse(lines){
   const nw=norm(whole);
   // título de apartado: letra claramente más grande que el texto normal
   if(med&&items.every(i=>i.h>med*1.2)&&nw.length<90&&!/^\d+$/.test(nw)){head(whole,nw);continue}
-  if(items.length&&(items.length===1||!keyOf(whole))&&/^(formacio|docencia|recerca|publicaci|idiomes|coneixements? didiomes|dades|titols?|mestratges?|postgraus?|diploma|certificats|exp|altres|activitat|congres|projecte|estad)/.test(nw)&&nw.length<70){head(whole,nw);continue}
+  // texto normal que continúa un valor (p. ej. un título largo que sigue en otra línea): nunca es un título de apartado
+  const bodyLine=med&&items.every(i=>i.h&&i.h<=med*1.05)&&lf&&items.every(i=>i.f!==lf);
+  if(!bodyLine&&items.length&&(items.length===1||!keyOf(whole))&&/^(formacio|docencia|recerca|publicaci|idiomes|coneixements? didiomes|dades|titols?|mestratges?|postgraus?|diploma|certificats|experiencia|altres|activitat|congres|projecte|estad)/.test(nw)&&nw.length<70){head(whole,nw);continue}
   // separar etiqueta y valor
   let lab='',val='';
   // la tipografía de las etiquetas se aprende de la línea «Codi»
