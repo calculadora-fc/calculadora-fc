@@ -554,6 +554,7 @@ function evalC(c,per){
  if((acr==='CCFC'||acr==='SNS')&&hasRes&&!c.res)no('Es una actividad acreditada y no consta el número de resolución de la acreditación: sin él no puntúa. Añádelo en SGRH','warn');
  if(!mod)no(`No reconozco la modalidad «${c.modT}»`,'warn');
  else if(!MODS[tipus].includes(mod))no(`Modalidad «${c.modT}» no valorable para ${TIPUS[tipus].toLowerCase()}`);
+ if(c.tema&&!c.trans&&!c.master&&isAdmin(catT)&&!isSanit(catT)&&!/ofimat|normativ|comunicaci|qualitat|recursos humans|dret|suport administratiu|administraci|gesti|documentaci|sistemes|informaci|recerca|atencio (a l)?usuari|idiom|catala/.test(norm(c.tema)))no(`Temática «${c.tema}»: no está relacionada con el trabajo administrativo. Los cursos deben estar relacionados con la categoría o el ámbito de trabajo, y el ICS suele rechazar estas temáticas en categorías administrativas`,'warn');
  const min=tipus==='curs'||tipus==='sessio'?(org==='ICS'?1:4):tipus==='jornada'?4:0;
  if(h<=0)no(`No consta la duración en horas${c.cred?` (el PDF solo indica ${c.cred} del curso, que no son horas)`:''}. Revisa las horas en el certificado`,'warn');
  if(c.horesObs)r.warn.push('La duración no consta como campo; se han usado las horas de las observaciones');else if(h<min)no(`Dura ${fh(h)} h y el mínimo para este organismo es ${min} h`);
