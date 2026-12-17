@@ -20,7 +20,7 @@
 [hidden]{display:none!important}
 body{margin:0;background:radial-gradient(1200px 600px at 10% -10%,#5fb6dc 0,transparent 60%),linear-gradient(180deg,#46a3cc,#2f8dba) #2f8dba;background-attachment:fixed;color:var(--ink);font:16px/1.55 "Inter",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:"Inter",system-ui,sans-serif;line-height:1.08;margin:0}
-.wrap{max-width:1200px;margin:0 auto;padding:24px 20px 40px}
+.wrap{max-width:none;margin:0;padding:20px clamp(14px,2.2vw,36px) 40px}
 button{font:600 16px "Inter",sans-serif;cursor:pointer}
 input:focus-visible,button:focus-visible,summary:focus-visible,.drop:focus-within{outline:3px solid var(--acc);outline-offset:2px}
 
@@ -88,7 +88,7 @@ input:focus-visible,button:focus-visible,summary:focus-visible,.drop:focus-withi
 .feats{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;font-weight:600}
 .feats i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acc);margin-right:8px;vertical-align:1px}
 .grow{flex:1;grid-template-rows:minmax(0,1fr)}
-.tool{grid-column:span 12;min-height:calc(100svh - 32px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px;padding:12px}
+.tool{grid-column:span 12;min-height:calc(100svh - 40px);scroll-margin-top:20px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px;padding:12px}
 .steps{display:flex;flex-direction:column}
 .step{flex:1;padding:20px 18px;border-top:1px solid var(--line);display:flex;flex-direction:column;justify-content:center}
 .step:first-child{border-top:0}
