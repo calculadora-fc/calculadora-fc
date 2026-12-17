@@ -4,69 +4,84 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Calculadora de Formación Continuada</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23e0115f'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-weight='800' font-size='28' fill='white'%3EFC%3C/text%3E%3C/svg%3E">
-<meta name="theme-color" content="#e0115f">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23f7931e'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-weight='800' font-size='28' fill='white'%3EFC%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#f7931e">
 <meta name="claude:search" content="Calculadora no oficial de créditos de Formación Continuada para la carrera profesional del personal estatutario. Se sube el PDF del currículum completo descargado del portal de recursos humanos, se elige todo el currículum o un periodo y se pulsa Calcular: un medidor circular muestra los créditos frente al mínimo de 7 y cada curso aparece en una tarjeta con su cálculo o el motivo si no puntúa. Diseño en mosaico tipo bento sobre fondo uniforme, azul marino con acentos magenta. Todo se procesa en el navegador.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#edf1f8,#070e24);--tile:light-dark(#fff,#0f1a3c);--tile2:light-dark(#f4f6fb,#15234c);
---ink:light-dark(#0b1f4b,#e9eef9);--soft:light-dark(#56668b,#a3b0d0);--line:light-dark(#e1e6f1,#1f2f5c);
---navy:#0b1f4b;--navy2:#1a3478;--acc:#e0115f;--blue:#2f6bff;
---ok:light-dark(#0b7a4b,#47d699);--okbg:light-dark(#e3f6ec,#0f3326);
---bad:light-dark(#c0134a,#ff7da6);--badbg:light-dark(#fde7ee,#3a1226);
---warn:light-dark(#9a5d00,#ffc65a);--warnbg:light-dark(#fff3dc,#3a2a0c);
---mute:light-dark(#66728f,#97a3c2);--mutebg:light-dark(#edf0f6,#1a2648)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;
+--tile:#fff;--tile2:#f6f8fb;--sky:#e2f2f9;--skyline:#c4e3f1;
+--ink:#1d2939;--soft:#5d6b7e;--line:#e3e8ef;
+--navy:#0a4d6d;--navy2:#0e5f86;--acc:#f7931e;--accd:#d9770a;--acc2:#ffb547;--blue:#1a96d4;--title:#1a96d4;--link:#0a6fb5;
+--ok:#14804a;--okbg:#e3f5eb;--bad:#c4320a;--badbg:#fdebe5;--warn:#b45d06;--warnbg:#fff1df;
+--mute:#66728f;--mutebg:#edf0f6;--shadow:0 10px 30px -12px rgba(10,60,90,.35)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.08;margin:0}
+body{margin:0;background:radial-gradient(1200px 600px at 10% -10%,#5fb6dc 0,transparent 60%),linear-gradient(180deg,#46a3cc,#2f8dba) #2f8dba;background-attachment:fixed;color:var(--ink);font:16px/1.55 "Inter",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Inter",system-ui,sans-serif;line-height:1.08;margin:0}
 .wrap{max-width:1200px;margin:0 auto;padding:24px 20px 40px}
-button{font:600 16px "Red Hat Text",sans-serif;cursor:pointer}
+button{font:600 16px "Inter",sans-serif;cursor:pointer}
 input:focus-visible,button:focus-visible,summary:focus-visible,.drop:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+
+/* cabecera (estilo portal) */
+.hdr{border-radius:14px;overflow:hidden;box-shadow:var(--shadow);background:var(--tile);margin-bottom:18px}
+.hbar{display:flex;align-items:center;gap:18px;padding:14px 22px;background:linear-gradient(100deg,var(--acc),var(--acc2));color:#fff}
+.hbar .brand{font:700 15px "Inter",sans-serif;white-space:nowrap;color:#fff}
+.hbar .mark{background:#fff;color:var(--accd)}
+.hbar .ttl{flex:1;margin:0;text-align:center;font:800 clamp(16px,2.3vw,25px)/1.15 "Inter",sans-serif;letter-spacing:-.02em;text-transform:uppercase;text-shadow:0 1px 0 rgba(0,0,0,.08)}
+.hbar .sp{width:150px}
+.menu{display:flex;align-items:center;background:var(--navy2);padding:0 10px;overflow-x:auto;scrollbar-width:none}
+.menu a{color:#fff;text-decoration:none;font-weight:600;font-size:13px;letter-spacing:.04em;text-transform:uppercase;padding:12px 14px;border-bottom:3px solid transparent;white-space:nowrap}
+.menu a:hover{background:var(--navy)}
+.menu a.on{border-color:var(--acc)}
+.ubar{display:flex;align-items:center;gap:14px;padding:9px 22px;background:var(--sky);font-size:13px;color:var(--soft);flex-wrap:wrap}
+.ubar .crumb{flex:1}
+.ubar .tag{background:#fff;border:1px solid var(--skyline);border-radius:999px;padding:2px 10px;font-weight:600;color:var(--navy2);font-size:12px}
+.proto{font-size:12.5px;color:rgba(255,255,255,.92);text-align:center;margin-top:18px}
+.t a,.intro a{color:var(--link)}
+@media(max-width:760px){.hbar .brand span,.hbar .sp{display:none}.hbar{padding:12px 14px}.ubar{padding:8px 14px}.intro{padding:22px 18px}}
 
 /* mosaico */
 .bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
 .bento+.bento{margin-top:16px}
-.t{background:var(--tile);border:1px solid var(--line);border-radius:24px;padding:24px}
-.t>h2{font-size:20px;margin-bottom:4px}
+.t{background:var(--tile);border:0;border-radius:14px;padding:24px;box-shadow:var(--shadow)}
+.t>h2{font-size:20px;margin-bottom:4px;letter-spacing:-.01em}
 .lbl{font-size:13px;font-weight:700;color:var(--soft);display:flex;align-items:center;gap:8px;margin-bottom:12px}
-.num{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 13px "Red Hat Display",sans-serif;background:var(--mutebg);color:var(--soft);transition:background .2s,color .2s}
+.num{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 13px "Inter",sans-serif;background:var(--mutebg);color:var(--soft);transition:background .2s,color .2s}
 .done .num{background:var(--acc);color:#fff}
 
 .hero{grid-column:span 8;display:flex;flex-direction:column;justify-content:space-between;gap:22px}
-.brand{display:flex;align-items:center;gap:10px;font:700 15px "Red Hat Display",sans-serif}
-.mark{width:34px;height:34px;border-radius:10px;background:var(--acc);color:#fff;display:grid;place-items:center;font:800 14px "Red Hat Display",sans-serif}
+.brand{display:flex;align-items:center;gap:10px;font:700 15px "Inter",sans-serif}
+.mark{width:34px;height:34px;border-radius:10px;background:var(--acc);color:#fff;display:grid;place-items:center;font:800 14px "Inter",sans-serif}
 .hero h1{font-size:clamp(32px,4.6vw,54px);font-weight:800;letter-spacing:-.015em}
 .hero h1 em{font-style:normal;color:var(--acc)}
 .hero p{margin:12px 0 0;color:var(--soft);font-size:17px;max-width:56ch}
 .pills{display:flex;flex-wrap:wrap;gap:8px}
 .pills span{font-size:13px;font-weight:600;border-radius:99px;padding:5px 12px;background:var(--tile2);color:var(--soft)}
 
-.score{border-radius:18px;padding:28px 24px;background:linear-gradient(165deg,var(--navy2),var(--navy) 70%);color:#fff;border:0;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.per{font-size:13px;color:#c9d4f2;background:rgb(255 255 255/.1);border-radius:99px;padding:4px 12px}
+.score{border-radius:12px;padding:28px 24px;background:linear-gradient(165deg,#1a7fb0,var(--navy2) 45%,var(--navy));color:#fff;border:0;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.per{font-size:13px;color:#d6ecf6;background:rgb(255 255 255/.1);border-radius:99px;padding:4px 12px}
 .ring{width:min(250px,66vw);margin:16px auto 6px;position:relative}
 .ring svg{display:block;width:100%;height:auto}
 .ring .c{position:absolute;inset:0;display:grid;place-content:center}
-.ring .v{font:800 clamp(46px,6vw,62px)/1 "Red Hat Display",sans-serif}
+.ring .v{font:800 clamp(46px,6vw,62px)/1 "Inter",sans-serif}
 .ring .u{font-size:14px;color:#c9d4f2;margin-top:4px}
 .ring circle{transition:stroke-dasharray .7s cubic-bezier(.2,.8,.2,1)}
-.msg{font:700 20px "Red Hat Display",sans-serif;margin-top:6px}
-.msg.ok{color:#5ff0ad}
+.msg{font:700 20px "Inter",sans-serif;margin-top:6px}
+.msg.ok{color:#7af0b8}
 .need{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px;width:100%;text-align:left}
 .need:empty{display:none}
 .need div{background:rgb(255 255 255/.08);border-radius:14px;padding:12px 14px;font-size:13px;color:#c9d4f2}
-.need strong{display:block;font:800 26px/1.1 "Red Hat Display",sans-serif;color:#fff}
+.need strong{display:block;font:800 26px/1.1 "Inter",sans-serif;color:#fff}
 .need .wide{grid-column:1/-1}
-.idle .ring .v{color:#5b73b3}
+.idle .ring .v{color:#7fb3cf}
 .legend{font-size:12px;color:#9fb0dd;margin-top:14px}
 
 .up{grid-column:span 4}.pe{grid-column:span 4}.ca{grid-column:span 4}.how{grid-column:span 4}
-.first{display:flex;flex-direction:column;gap:28px}
-.intro{padding:4px 4px 0}
-.intro h1{font-size:clamp(30px,4vw,48px);font-weight:800;letter-spacing:-.015em;margin-top:22px;max-width:26ch}
+.first{display:flex;flex-direction:column;gap:18px}
+.intro{background:var(--tile);border-radius:14px;box-shadow:var(--shadow);padding:30px 34px}
+.intro h1{font-size:clamp(28px,3.6vw,42px);font-weight:800;letter-spacing:-.03em;color:var(--title);max-width:30ch}
 .intro h1 em{font-style:normal;color:var(--acc)}
 .intro p{margin:14px 0 0;font-size:17px;color:var(--soft);max-width:78ch}
 .intro p strong{color:var(--ink)}
@@ -82,8 +97,8 @@ input:focus-visible,button:focus-visible,summary:focus-visible,.drop:focus-withi
 .go3 .go{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
 .go3 .reset{padding:0 20px;min-height:60px}
 .btnlike{display:inline-block;font-weight:700;color:var(--ink);border:1px solid var(--line);background:var(--tile2);border-radius:8px;padding:0 7px;white-space:nowrap}
-.drop{display:flex;align-items:center;gap:14px;border:2px dashed light-dark(#b8c5e3,#33477f);border-radius:16px;padding:16px;background:var(--tile2);cursor:pointer;transition:border-color .2s,background .2s;min-height:88px}
-.drop:hover,.drop.on{border-color:var(--acc)}
+.drop{display:flex;align-items:center;gap:14px;border:2px dashed #b8c5e3;border-radius:16px;padding:16px;background:var(--tile2);cursor:pointer;transition:border-color .2s,background .2s;min-height:88px}
+.drop:hover,.drop.on{border-color:var(--acc);background:var(--sky)}
 .drop svg{flex:none;width:38px;height:38px;color:var(--acc)}
 .drop b{display:block;font-size:16px;word-break:break-word}
 .drop span{color:var(--soft);font-size:14px}
@@ -100,11 +115,11 @@ input:focus-visible,button:focus-visible,summary:focus-visible,.drop:focus-withi
 .dates{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;transition:opacity .2s}
 .dates.off{opacity:.45}
 .dates label{font-size:13px;color:var(--soft);display:block;margin-bottom:4px;font-weight:600}
-.dates select{appearance:auto;width:100%;font:16px "Red Hat Text",sans-serif;padding:8px 10px;min-height:46px;border:1px solid var(--line);border-radius:12px;background:var(--tile2);color:var(--ink)}
+.dates select{appearance:auto;width:100%;font:16px "Inter",sans-serif;padding:8px 10px;min-height:46px;border:1px solid var(--line);border-radius:12px;background:var(--tile2);color:var(--ink)}
 .ca{display:flex;flex-direction:column}
 .ca .go{display:grid;gap:10px;margin-top:auto}
-.calc{min-height:60px;border:0;border-radius:16px;background:var(--acc);color:#fff;font:800 19px "Red Hat Display",sans-serif;letter-spacing:.05em;box-shadow:0 8px 20px rgb(224 17 95/.28);transition:transform .1s,box-shadow .2s}
-.calc:hover:not(:disabled){transform:translateY(-1px)}
+.calc{min-height:60px;border:0;border-radius:12px;background:var(--acc);color:#fff;font:800 19px "Inter",sans-serif;letter-spacing:.05em;box-shadow:0 8px 20px rgb(247 147 30/.35);transition:transform .1s,box-shadow .2s}
+.calc:hover:not(:disabled){transform:translateY(-1px);background:var(--accd)}
 .calc:disabled{background:var(--mutebg);color:var(--mute);box-shadow:none;cursor:not-allowed}
 .reset{min-height:48px;border-radius:14px;border:1px solid var(--line);background:transparent;color:var(--ink)}
 .ca p{font-size:14px;color:var(--soft);margin:0 0 14px}
@@ -115,9 +130,9 @@ input:focus-visible,button:focus-visible,summary:focus-visible,.drop:focus-withi
 .kpi{grid-column:span 3;padding:20px}
 .kpi span{font-size:13px;color:var(--soft);font-weight:700;display:flex;align-items:center;gap:8px}
 .kpi span i{width:10px;height:10px;border-radius:3px;display:inline-block}
-.kpi b{display:block;font:800 clamp(30px,4vw,42px)/1.05 "Red Hat Display",sans-serif;margin-top:8px}
+.kpi b{display:block;font:800 clamp(30px,4vw,42px)/1.05 "Inter",sans-serif;margin-top:8px}
 .kpi small{color:var(--soft);font-size:13px}
-.kpi.tot{background:var(--acc);border-color:var(--acc);color:#fff}.kpi.tot span,.kpi.tot small{color:#ffe1ec}
+.kpi.tot{background:var(--acc);border-color:var(--acc);color:#fff}.kpi.tot span,.kpi.tot small{color:#fff4e2}
 .bar{grid-column:span 7}.ex{grid-column:span 5}
 .bar h2,.ex h2{font-size:20px}
 .sub{color:var(--soft);margin:4px 0 0;font-size:14px}
@@ -125,14 +140,14 @@ input:focus-visible,button:focus-visible,summary:focus-visible,.drop:focus-withi
 .track{height:22px;border-radius:11px;background:var(--mutebg);display:flex;overflow:hidden}
 .track i{height:100%;transition:width .6s cubic-bezier(.2,.8,.2,1)}
 .pin{position:absolute;top:-4px;height:30px;width:3px;border-radius:2px;background:var(--ink)}
-.pin em{position:absolute;bottom:100%;margin-bottom:3px;left:50%;transform:translateX(-50%);font:700 12px "Red Hat Text",sans-serif;font-style:normal;white-space:nowrap}
+.pin em{position:absolute;bottom:100%;margin-bottom:3px;left:50%;transform:translateX(-50%);font:700 12px "Inter",sans-serif;font-style:normal;white-space:nowrap}
 .ticks{display:flex;justify-content:space-between;font-size:12px;color:var(--soft);margin-top:6px}
 .leg{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;font-size:13px;color:var(--soft)}
 .leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
 .ex p{margin:10px 0 0;font-size:15px}
 .mini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}
 .mini div{background:var(--tile2);border-radius:14px;padding:12px}
-.mini b{display:block;font:800 26px/1.1 "Red Hat Display",sans-serif;color:var(--c)}
+.mini b{display:block;font:800 26px/1.1 "Inter",sans-serif;color:var(--c)}
 .mini span{font-size:12px;color:var(--soft);font-weight:600}
 @media(max-width:640px){.mini{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .ex p:first-of-type{margin-top:8px}
@@ -142,16 +157,16 @@ input:focus-visible,button:focus-visible,summary:focus-visible,.drop:focus-withi
 .chips{display:flex;gap:8px;overflow-x:auto;padding:2px;scrollbar-width:thin}
 .chips button{flex:none;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--tile);color:var(--ink);font-size:14px;display:flex;align-items:center;gap:8px}
 .chips button b{font-weight:700;background:var(--mutebg);border-radius:99px;padding:1px 8px;font-size:13px}
-.chips button[aria-pressed=true]{background:var(--ink);color:var(--tile);border-color:var(--ink)}
+.chips button[aria-pressed=true]{background:var(--navy2);color:#fff;border-color:var(--navy2)}
 .chips button[aria-pressed=true] b{background:rgb(255 255 255/.2);color:inherit}
 .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .item{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;gap:8px 14px;padding:16px 18px;border-radius:18px;background:var(--tile2);position:relative;border:1px solid transparent}
 .item .dot{width:10px;height:10px;border-radius:50%;background:var(--c,var(--mute));display:inline-block;margin-right:8px;vertical-align:1px}
 .item.ok{--c:var(--ok)}.item.bad{--c:var(--bad)}.item.rev{--c:var(--warn)}.item.out{--c:var(--mute)}
 .item.rev{border-color:var(--warn)}
-.item h3{font:700 16px/1.3 "Red Hat Text",sans-serif}
-.item .cr{font:800 24px/1 "Red Hat Display",sans-serif;text-align:right}
-.item .cr small{display:block;font:500 12px "Red Hat Text",sans-serif;color:var(--soft);margin-top:3px}
+.item h3{font:700 16px/1.3 "Inter",sans-serif}
+.item .cr{font:800 24px/1 "Inter",sans-serif;text-align:right}
+.item .cr small{display:block;font:500 12px "Inter",sans-serif;color:var(--soft);margin-top:3px}
 .item.bad .cr,.item.rev .cr,.item.out .cr{color:var(--mute)}
 .meta{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .pill{font-size:12px;font-weight:600;border-radius:99px;padding:3px 10px;background:var(--tile);color:var(--soft);white-space:nowrap}
@@ -165,7 +180,7 @@ input:focus-visible,button:focus-visible,summary:focus-visible,.drop:focus-withi
 .sw input::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 2px rgb(0 0 0/.2)}
 .sw input:checked{background:var(--acc)}.sw input:checked::after{transform:translateX(16px)}
 .empty{color:var(--soft);padding:16px 0}
-.lhead{grid-column:1/-1;font-size:16px;margin:10px 0 0;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.lhead{grid-column:1/-1;font-size:16px;margin:10px 0 0;padding:8px 12px;border-radius:8px;background:var(--navy2);color:#fff}
 .lhead:first-child{margin-top:0}
 .note{font-size:14px;color:var(--soft);margin:16px 0 0}
 
@@ -175,7 +190,7 @@ input:focus-visible,button:focus-visible,summary:focus-visible,.drop:focus-withi
 .two h3{font-size:15px;margin-bottom:6px;display:flex;align-items:center;gap:8px}
 .two h3 i{width:10px;height:10px;border-radius:50%;display:inline-block}
 .two ul{margin:0;padding-left:18px}.two li{margin-bottom:6px;font-size:14px}
-details.more summary{cursor:pointer;font-weight:700;color:var(--acc);margin-top:12px;min-height:32px;font-size:15px}
+details.more summary{cursor:pointer;font-weight:700;color:var(--link);margin-top:12px;min-height:32px;font-size:15px}
 table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
 th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line)}
 th{font-size:12px;color:var(--soft);font-weight:600}
@@ -200,10 +215,20 @@ footer{font-size:13px;color:var(--soft);margin-top:20px}
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="wrap" id="inicio">
+ <header class="hdr">
+  <div class="hbar">
+   <div class="brand"><div class="mark" aria-hidden="true">FC</div><span>Carrera profesional</span></div>
+   <p class="ttl">Calculadora de Formación Continuada</p>
+   <div class="sp" aria-hidden="true"></div>
+  </div>
+  <nav class="menu" aria-label="Secciones">
+   <a href="#inicio" class="on">Inicio</a><a href="#reglas">Qué puntúa</a><a href="#niveles">Niveles</a><a href="#privacidad">Privacidad</a>
+  </nav>
+  <div class="ubar"><span class="crumb">Inicio › Calculadora de créditos de Formación Continuada</span><span class="tag">Guía 04/2026</span></div>
+ </header>
  <div class="first">
   <header class="intro">
-   <div class="brand"><div class="mark" aria-hidden="true">FC</div>Calculadora de Formación Continuada</div>
    <h1>¿Llegas al mínimo de <em>Formación Continuada</em> para tu carrera profesional?</h1>
    <p>Esta web calcula los créditos de <strong>Formación Continuada</strong> que te cuentan para la <strong>carrera profesional del ICS</strong>. Subes el PDF de tu currículum de SGRH y la calculadora revisa cada curso con los criterios de la guía oficial: horas presenciales × 0,08, online con aprovechamiento × 0,06, organismos y acreditaciones válidos, duraciones mínimas, topes y títulos de idiomas según tu categoría. Te dice si llegas a los <strong>7 créditos mínimos</strong>, cuántas horas te faltan y por qué cada curso puntúa o no.</p>
    <ul class="feats">
@@ -248,7 +273,7 @@ footer{font-size:13px;color:var(--soft);margin-top:20px}
    <div class="ring">
     <svg viewBox="0 0 200 200" aria-hidden="true">
      <circle cx="100" cy="100" r="84" fill="none" stroke="rgb(255 255 255 / .1)" stroke-width="16"/>
-     <circle id="arc" cx="100" cy="100" r="84" fill="none" stroke="#e0115f" stroke-width="16" stroke-linecap="round" stroke-dasharray="0 528" transform="rotate(-90 100 100)"/>
+     <circle id="arc" cx="100" cy="100" r="84" fill="none" stroke="#f7931e" stroke-width="16" stroke-linecap="round" stroke-dasharray="0 528" transform="rotate(-90 100 100)"/>
      <g id="tick"><line x1="100" y1="6" x2="100" y2="30" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
     </svg>
     <div class="c"><div class="v" id="sBig">–</div><div class="u">de 7 créditos mínimos</div></div>
@@ -262,7 +287,7 @@ footer{font-size:13px;color:var(--soft);margin-top:20px}
  </div>
  <div class="bento" id="res" hidden>
   <div class="t kpi"><span><i style="background:var(--blue)"></i>Específica</span><b id="kEsp">0</b><small id="kEspS">tope 20</small></div>
-  <div class="t kpi"><span><i style="background:#ff7aa8"></i>Transversal</span><b id="kTr">0</b><small id="kTrS">tope 10</small></div>
+  <div class="t kpi"><span><i style="background:var(--acc2)"></i>Transversal</span><b id="kTr">0</b><small id="kTrS">tope 10</small></div>
   <div class="t kpi"><span><i style="background:var(--ok)"></i>Puntúan</span><b id="kN">0</b><small id="kNS"></small></div>
   <div class="t kpi tot"><span id="kTotL">Total válido</span><b id="kTot">0</b><small id="kTotS"></small></div>
   <section class="t bar">
@@ -270,7 +295,7 @@ footer{font-size:13px;color:var(--soft);margin-top:20px}
    <p class="sub" id="resSub"></p>
    <div class="scale" id="scale"></div>
    <div class="mini" id="mini"></div>
-   <div class="leg"><span><i style="background:var(--blue)"></i>Específica</span><span><i style="background:#ff7aa8"></i>Transversal</span><span><i style="background:var(--mutebg)"></i>Hasta el máximo</span></div>
+   <div class="leg"><span><i style="background:var(--blue)"></i>Específica</span><span><i style="background:var(--acc2)"></i>Transversal</span><span><i style="background:var(--mutebg)"></i>Hasta el máximo</span></div>
   </section>
   <section class="t ex" id="expl"></section>
   <section class="t courses" id="det">
@@ -282,7 +307,7 @@ footer{font-size:13px;color:var(--soft);margin-top:20px}
  </div>
 
  <div class="bento">
-  <section class="t rules">
+  <section class="t rules" id="reglas">
    <h2>Qué puntúa y qué no</h2>
    <div class="two">
     <div><h3><i style="background:var(--ok)"></i>Puntúa</h3><ul>
@@ -315,12 +340,12 @@ footer{font-size:13px;color:var(--soft);margin-top:20px}
     </div>
    </details>
   </section>
-  <section class="t levels">
+  <section class="t levels" id="niveles">
    <h2>Mínimo total por nivel</h2>
    <table><thead><tr><th>Nivel</th><th>Años</th><th>Tit. sup.</th><th>Dipl.</th><th>Gest./FP</th></tr></thead><tbody id="lv"></tbody></table>
    <p class="sub" style="margin-top:10px">Formación es el único factor con mínimo propio: 7 créditos de Formación Continuada.</p>
   </section>
-  <section class="t priv">
+  <section class="t priv" id="privacidad">
    <h2>Privacidad</h2>
    <p>El PDF se lee en tu navegador: no se envía a ningún servidor ni se guarda. Solo se usan Formació continuada, los títulos de idiomas y tu categoría. Al recargar o pulsar «Borrar todo», todo desaparece.</p>
   </section>
@@ -329,6 +354,7 @@ footer{font-size:13px;color:var(--soft);margin-top:20px}
    <p>Herramienta no oficial y orientativa, hecha a partir de la «Guia informativa carrera professional ICS – versió gestors» (actualización 04/2026). No valora certificados habilitantes, Diploma de Sanidad ni la nivelación ATS-DI. La valoración definitiva la hace tu gerencia.</p>
   </section>
  </div>
+ <p class="proto">Herramienta no oficial · no está vinculada a ninguna institución · resultado orientativo.</p>
 </div>
 
 <script>
@@ -706,7 +732,7 @@ function render(){
  const pc=v=>Math.max(0,Math.min(100,v/FMAX*100));
  $('mini').innerHTML=[['Puntúan',n.ok,'var(--ok)'],['No puntúan',n.bad,'var(--bad)'],['Revisar',n.rev,'var(--warn)'],['Fuera de periodo',p.range?n.out:'–','var(--mute)']].map(([l,v,c])=>`<div style="--c:${c}"><b>${v}</b><span>${l}</span></div>`).join('');
  const espW=pc(Math.min(esp,FMAX)),trW=Math.min(pc(trU),100-espW);
- $('scale').innerHTML=`<div class="track" role="img" aria-label="${f2(fc)} créditos de 20; mínimo 7"><i style="width:${espW}%;background:var(--blue)"></i><i style="width:${trW}%;background:#ff7aa8"></i></div>`+
+ $('scale').innerHTML=`<div class="track" role="img" aria-label="${f2(fc)} créditos de 20; mínimo 7"><i style="width:${espW}%;background:var(--blue)"></i><i style="width:${trW}%;background:var(--acc2)"></i></div>`+
   `<div class="pin" style="left:calc(${pc(MIN)}% - 1px)"><em>Mínimo 7</em></div><div class="ticks"><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span></div>`;
  const reasons={};for(const{r}of ev)if(cat(r)==='bad')for(const w of r.why){const k=w.split(':')[0].replace(/«[^»]*»/g,'…').replace(/\d+([,.]\d+)? h/,'X h');reasons[k]=(reasons[k]||0)+1}
  const top=Object.entries(reasons).sort((a,b)=>b[1]-a[1]).slice(0,3);
