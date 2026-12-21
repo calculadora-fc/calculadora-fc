@@ -528,6 +528,7 @@ function toItem(r){
  const o={codi:f.codi||'',nom:(f.nom||'').trim()||[f.tipus||'Actividad',f.codi?'código '+f.codi:''].filter(Boolean).join(' · ')+' (sin nombre en el PDF)',estat:f.estat||'',rol:f.rol||'',tipusT:f.tipus||'',modT:f.mod||'',orgT:f.org||'',acrT:f.acr||'',tema:f.tema||'',data:dateOf(f.data||''),dataT:f.data||'',hores:hoursOf(f.dur||''),hpres:f.hpres?hoursOf(f.hpres):'',aprof:/^s[ií]/i.test((f.aprof||'').trim()),sec:r.sec,idioma:f.idioma||'',nivell:f.nivell||'',titol:f.titol||'',all:vals,lang:/idiom/.test(r.sec||'')||/idiom|titol oficial|certificat de nivell/.test(norm(f.tipus))||!!f.idioma||(!f.codi&&!!langOf(vals)&&/\b(a1|a2|b1|b2|c1|c2|[abcd])\b|nivell|sufici|elemental|intermedi/.test(norm(vals))),trans:/idiom/.test(r.sec||'')||/idiom|titol oficial|certificat de nivell/.test(norm(f.tipus))||!!f.idioma||(!f.codi&&!!langOf(vals)&&/\b(a1|a2|b1|b2|c1|c2|[abcd])\b|nivell|sufici|elemental|intermedi/.test(norm(vals)))||TRANS.test(norm(f.tema))};
  o.secT=r.secT||'';o.group=r.group||'';o.cred=f.cred||'';o.res=(f.res||'').trim();o.obsG=Object.entries(f).filter(([k])=>/^x_observacions gestor/.test(k)).map(([,v])=>v).join(' ').trim();
  if(/mestratg|postgrau|master/.test(r.sec||'')){o.tipusT=f.nivell||f.tipus||'Postgrau';o.master=true;o.lang=false;o.trans=TRANS.test(norm(f.tema))}
+ if(!o.hores&&o.cred){const m=String(o.cred).match(/\d+(?:[.,]\d+)?/);const cr=m?parseFloat(m[0].replace(',','.')):0;if(cr>0){o.hores=Math.round(cr*10*100)/100;o.horesCred=cr}}
  if(!o.hores){const obs=Object.entries(f).filter(([k])=>/^x_observacions/.test(k)).map(([,v])=>v).join(' ');const m=obs.match(/(\d+(?:[.,]\d+)?)\s*(?:h\b|hores|horas|hours)/i);if(m){o.hores=parseFloat(m[1].replace(',','.'));o.horesObs=true}}
  if(o.lang&&!(f.nom||'').trim())o.nom='Títol oficial d’idiomes · '+(LNAME[langOf(vals)]||f.idioma||f.tipus||'');
  return o;
@@ -607,7 +608,8 @@ function evalC(c,per){
  if(c.tema&&!c.trans&&!c.master&&isAdmin(catT)&&!isSanit(catT)&&!/ofimat|normativ|comunicaci|qualitat|recursos humans|dret|suport administratiu|administraci|gesti|documentaci|sistemes|informaci|recerca|atencio (a l)?usuari|idiom|catala/.test(norm(c.tema)))no(`Temática «${c.tema}»: no está relacionada con el trabajo administrativo. Los cursos deben estar relacionados con la categoría o el ámbito de trabajo, y el ICS suele rechazar estas temáticas en categorías administrativas`,'warn');
  const min=tipus==='curs'||tipus==='sessio'?(org==='ICS'?1:4):tipus==='jornada'?4:0;
  if(h<=0)no(`No consta la duración en horas${c.cred?` (el PDF solo indica ${c.cred} del curso, que no son horas)`:''}. Revisa las horas en el certificado`,'warn');
- if(c.horesObs)r.warn.push('La duración no consta como campo; se han usado las horas de las observaciones');else if(h<min)no(`Dura ${fh(h)} h y el mínimo para este organismo es ${min} h`);
+ if(c.horesCred)r.warn.push(`No constan las horas: se calculan a partir de los créditos (${fh(c.horesCred)} créditos × 10 = ${fh(h)} h)`);
+ if(c.horesObs)r.warn.push('La duración no consta como campo; se han usado las horas de las observaciones');else if(h>0&&h<min)no(`Dura ${fh(h)} h y el mínimo para este organismo es ${min} h`);
  const nn=norm(c.nom);
  if(/\b(nivell|nivel)\s*(a|b|c|d|a1|a2|b1|b2|c1|c2)\b|preparaci.*(titol|examen|certificat)/.test(nn))no('Parece un curso para obtener un título de idioma: no puntúa (sí puntúa el título oficial)','warn');
  let cr=0,calc='';
