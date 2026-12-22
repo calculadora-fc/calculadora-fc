@@ -222,6 +222,47 @@ footer{font-size:13px;color:var(--soft);margin-top:20px}
  .two{grid-template-columns:minmax(0,1fr)}
  .item{padding:14px}.item .cr{font-size:20px}
 }
+
+/* hoja blanca (estilo portal) */
+.sheet{background:#fff;border-radius:18px;box-shadow:var(--shadow);padding:clamp(22px,3.2vw,56px)}
+.sheet .bento{gap:20px}
+.sheet .bento+.bento,.sheet .first+.bento{margin-top:28px}
+.sheet .first{gap:28px}
+.sheet .t{background:#fff;border:1px solid #d9e9f2;box-shadow:0 1px 2px rgb(10 60 90/.04);border-radius:16px;padding:28px}
+.sheet .rules,.sheet .levels,.sheet .priv,.sheet .guide,.sheet .bar,.sheet .ex{background:linear-gradient(180deg,#f6fbfd,#eef7fb)}
+.sheet .kpi{padding:22px}
+.sheet .kpi.tot{background:var(--acc);border-color:var(--acc)}
+.sheet .tool{padding:14px;min-height:calc(100svh - 120px)}
+.sheet .t>h2,.sheet .bar h2,.sheet .ex h2{color:var(--ink);font-size:22px}
+.sheet .item{background:#fff;border:1px solid #e1ecf3}
+.sheet .item.rev{border-color:var(--warn)}
+.sheet .pill,.sheet .formula{background:#f1f7fb}
+.sheet .mini div{background:#fff;border:1px solid #e1ecf3}
+.sheet .drop{background:#f6fbfd;border-color:#b9d8e8}
+.intro{color:var(--ink);padding:8px 0 4px}
+.intro .eyebrow{color:var(--warn);background:var(--warnbg);border-color:#fbd9ad}
+.intro h1{color:var(--title);text-shadow:none}
+.intro h1 em{color:var(--acc)}
+.intro p{color:var(--soft)}
+.intro p strong{color:var(--ink)}
+.intro a{color:var(--link)}
+.feats li{background:#f4f9fc;border-color:#d6e8f2;color:var(--ink)}
+.feats svg{stroke:var(--acc)}
+.ist{background:linear-gradient(180deg,#f6fbfd,#eaf5fa);border-color:#d3e6f0;backdrop-filter:none}
+.ist b{color:var(--navy2)}
+.ist span{color:var(--soft)}
+.ist.hi{background:linear-gradient(140deg,#f7931e,#ffb547);box-shadow:0 12px 26px -14px rgb(180 90 0/.55)}
+.ist.hi b,.ist.hi span{color:#fff}
+.score{background:linear-gradient(180deg,#f2f9fc,#e6f3f9);color:var(--ink);border:1px solid #d3e6f0}
+.per{color:var(--navy2);background:#fff;border:1px solid #d3e6f0}
+.ring .u{color:var(--soft)}
+.msg{color:var(--navy)}
+.msg.ok{color:var(--ok)}
+.need div{background:#fff;border:1px solid #d9e9f2;color:var(--soft)}
+.need strong{color:var(--navy2)}
+.idle .ring .v{color:#9cc3d8}
+.legend{color:var(--soft)}
+@media(max-width:640px){.sheet{padding:18px 14px;border-radius:16px}.sheet .t{padding:18px}.sheet .tool{padding:8px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -238,6 +279,7 @@ footer{font-size:13px;color:var(--soft);margin-top:20px}
   </nav>
   <div class="ubar"><span class="crumb">Inicio › Calculadora de créditos de Formación Continuada</span><span class="tag">Guía 04/2026</span></div>
  </header>
+ <main class="sheet">
  <div class="first">
   <header class="intro">
    <div class="ilead">
@@ -292,15 +334,15 @@ footer{font-size:13px;color:var(--soft);margin-top:20px}
    <span class="per" id="sPer">Todavía no hay cálculo</span>
    <div class="ring">
     <svg viewBox="0 0 200 200" aria-hidden="true">
-     <circle cx="100" cy="100" r="84" fill="none" stroke="rgb(255 255 255 / .1)" stroke-width="16"/>
+     <circle cx="100" cy="100" r="84" fill="none" stroke="#d6e8f2" stroke-width="16"/>
      <circle id="arc" cx="100" cy="100" r="84" fill="none" stroke="#f7931e" stroke-width="16" stroke-linecap="round" stroke-dasharray="0 528" transform="rotate(-90 100 100)"/>
-     <g id="tick"><line x1="100" y1="6" x2="100" y2="30" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+     <g id="tick"><line x1="100" y1="6" x2="100" y2="30" stroke="#0e5f86" stroke-width="3" stroke-linecap="round"/></g>
     </svg>
     <div class="c"><div class="v" id="sBig">–</div><div class="u">de 7 créditos mínimos</div></div>
    </div>
    <div class="msg" id="sMsg">Sube tu PDF y pulsa Calcular</div>
    <div class="need" id="need"></div>
-   <div class="legend">La marca blanca es el mínimo (7). El círculo completo es el máximo del factor Formación (20).</div>
+   <div class="legend">La marca azul es el mínimo (7). El círculo completo es el máximo del factor Formación (20).</div>
   </aside>
    </section>
   </div>
@@ -374,6 +416,7 @@ footer{font-size:13px;color:var(--soft);margin-top:20px}
    <p>Herramienta no oficial y orientativa, hecha a partir de la «Guia informativa carrera professional ICS – versió gestors» (actualización 04/2026). No valora certificados habilitantes, Diploma de Sanidad ni la nivelación ATS-DI. La valoración definitiva la hace tu gerencia.</p>
   </section>
  </div>
+ </main>
  <p class="proto">Herramienta no oficial · no está vinculada a ninguna institución · resultado orientativo.</p>
 </div>
 
